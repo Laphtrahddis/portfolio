@@ -231,13 +231,12 @@ const SITE_CONTENT = {
       ],
     },
     tall: {
-      title: "Yes, I'm tall.",
+      title: "Yes, I'm tooo tall.",
       jokes: [
         "No, I don't play basketball.",
         "And please don't ask what the weather is like up here.",
         "Upside: in a crowd, you'll always find me.",
       ],
-      heightInInches: 77,
     },
     racing: {
       title: "Lights out.",

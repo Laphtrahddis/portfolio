@@ -428,19 +428,10 @@ const Sections = (function () {
       quoteHtml("music", "card-quote") +
       "</article>" +
 
-      // Tall card: a height bar from 5 ft to 7 ft with a red marker at his height
       // Tall card and, to its right, the tiny clip share one full-width row.
       '<div class="tall-row">' +
       '<article class="bento-card tall-card reveal-up">' +
       '<h3 class="bento-title">' + safe(content.tall.title) + "</h3>" +
-      '<div class="height-bar" style="--height-position:' +
-      ((content.tall.heightInInches - 60) / 24 * 100).toFixed(1) + '%">' +
-      '<span class="height-fill"></span>' +
-      '<span class="height-marker"><span class="height-marker-label">me</span></span>' +
-      '<span class="height-tick" style="left:0%">5′</span>' +
-      '<span class="height-tick" style="left:50%">6′</span>' +
-      '<span class="height-tick" style="left:100%">7′</span>' +
-      "</div>" +
       '<ul class="tall-jokes">' +
       content.tall.jokes
         .map(function (joke) {
