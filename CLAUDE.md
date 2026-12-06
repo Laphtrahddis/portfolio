@@ -49,6 +49,7 @@ Readable, human-style code: descriptive variable names, short comments explainin
 - **Hero wafer:** rays + a pixel "S" that writes itself (`LETTER_S_STROKE` in `main.js`). Tab icon: `images/favicon.svg`.
 - **Page start:** every visit opens scrolled to the very bottom (blurred behind the entrance); Enter rewinds to the top (`rewindToTop` in `scroll-animations.js`).
 - **Years:** any element with class `current-year` shows the visitor's current year (main.js).
+- **Link preview:** Open Graph tags in `index.html` head; picture is `images/share-preview.jpg` (1200x627 hero screenshot). After changing it, refresh LinkedIn's cache at linkedin.com/post-inspector.
 - **Add the video message:** put the unlisted YouTube video ID in `SITE_CONTENT.video.youtubeVideoId`. The section appears automatically.
 - **Add a section:** text in `content.js` → empty `<section id>` in `index.html` → `renderX()` in `sections.js` → styles in `sections.css` → nav link in `index.html`.
 - **Run locally:** `python -m http.server 8000` in this folder, open http://localhost:8000.
