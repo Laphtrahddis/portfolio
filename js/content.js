@@ -162,7 +162,7 @@ const SITE_CONTENT = {
     label: "Beyond work",
     title: "Beyond the code.",
     intro:
-      "Friends call me reliable, helpful and very emotional. I care a lot about my people, movies hit me hard, and I take my work personally.",
+      "Friends call me reliable, helpful and self-aware. I care a lot about my people, movies hit me hard, and I take my work personally.",
     bike: {
       title: "Hero XPulse. Red, obviously.",
       text: "The red on this whole site is my bike.",
