@@ -18,6 +18,10 @@
    ============================================================ */
 
 const Music = (function () {
+  // Switched off at Siddharth's request (Dec 2026): only the ambient hum plays.
+  // Set to true to bring the scrolling music back.
+  const MUSIC_IS_ENABLED = false;
+
   const BEATS_PER_MINUTE = 88;
   const SECONDS_PER_STEP = 60 / BEATS_PER_MINUTE / 4;
   const STEPS_PER_BAR = 16;
@@ -203,7 +207,7 @@ const Music = (function () {
 
   // Runs every 25 ms: books the notes that start soon.
   function scheduler() {
-    if (!SiteSound.isOn() || !SiteSound.getAudioContext()) {
+    if (!MUSIC_IS_ENABLED || !SiteSound.isOn() || !SiteSound.getAudioContext()) {
       return;
     }
     if (!layerVolumes) {
@@ -225,7 +229,7 @@ const Music = (function () {
   return {
     // level: 0 (only the pad) up to 4 (full groove)
     setLevel: function (newLevel) {
-      if (newLevel === currentLevel) {
+      if (!MUSIC_IS_ENABLED || newLevel === currentLevel) {
         return;
       }
       currentLevel = newLevel;

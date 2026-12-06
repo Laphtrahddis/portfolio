@@ -226,24 +226,36 @@ const SmoothScroll = (function () {
     },
   });
 
-  // The big counter: ticks from 40 down to 2 once it comes into view.
+  // The big counter: ticks from 40 down to 2 every time the card comes into view
+  // (from above or below), so a visitor who scrolls fast still sees it happen.
   const counter = document.querySelector(".big-number-value");
   if (counter) {
-    const countState = { value: Number(counter.dataset.from) };
+    const startValue = Number(counter.dataset.from);
+    const endValue = Number(counter.dataset.to);
+    const countState = { value: startValue };
+    let countTween = null;
+
+    function playCountdown() {
+      if (countTween) countTween.kill();
+      countState.value = startValue;
+      counter.textContent = startValue;
+      countTween = gsap.to(countState, {
+        value: endValue,
+        duration: 1.8,
+        delay: 0.35, // wait for the card's fade-in, so the 40 is seen first
+        ease: "power2.out",
+        onUpdate: function () {
+          counter.textContent = Math.round(countState.value);
+        },
+      });
+    }
+
     ScrollTrigger.create({
       trigger: ".win-card-counter",
-      start: "top 75%",
-      once: true,
-      onEnter: function () {
-        gsap.to(countState, {
-          value: Number(counter.dataset.to),
-          duration: 2.2,
-          ease: "power3.inOut",
-          onUpdate: function () {
-            counter.textContent = Math.round(countState.value);
-          },
-        });
-      },
+      start: "top 70%",
+      end: "bottom 15%",
+      onEnter: playCountdown,
+      onEnterBack: playCountdown,
     });
   }
 

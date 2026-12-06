@@ -360,6 +360,8 @@ main {
 }
 
 .hero-text {
+  position: relative;
+  z-index: 1; /* always above the wafer */
   max-width: min(980px, 60vw);
 }
 
@@ -434,6 +436,7 @@ main {
    A light chip package: white body, grey metal pins on both sides, red button. */
 .chip-card {
   position: relative;
+  z-index: 1; /* above the wafer */
   flex: 0 0 auto;
   width: clamp(360px, 29vw, 520px);
   margin-right: 14px; /* room for the pins sticking out on the right */
@@ -538,13 +541,15 @@ main {
 }
 
 /* ---------- 3D silicon wafer at the bottom of the hero ---------- */
+/* Placed so the whole tilted circle shows above the bottom of the hero. */
 .hero-wafer-stage {
+  --wafer-size: min(440px, 34vw);
   position: absolute;
   left: 50%;
-  bottom: -330px;
-  width: min(720px, 70vw);
+  bottom: calc(var(--wafer-size) * -0.1);
+  width: var(--wafer-size);
   aspect-ratio: 1;
-  margin-left: calc(min(720px, 70vw) / -2);
+  margin-left: calc(var(--wafer-size) / -2);
   perspective: 1400px;
   pointer-events: none;
   z-index: 0;
@@ -577,6 +582,33 @@ main {
   transition: background 0.4s, box-shadow 0.4s;
 }
 
+/* Soft red light rays fanning out from behind the wafer, turning slowly. */
+.wafer-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(215, 25, 32, 0.16) 0deg 4deg,
+    rgba(215, 25, 32, 0) 4deg 15deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 12%, rgba(0, 0, 0, 0.5) 34%, transparent 64%);
+  mask-image: radial-gradient(circle, #000 12%, rgba(0, 0, 0, 0.5) 34%, transparent 64%);
+  animation: wafer-rays-turn 60s linear infinite;
+}
+
+@keyframes wafer-rays-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Dies lit by the "S" animation (main.js) and by the mouse. */
+.wafer-die.is-lit,
 .wafer-die:hover {
   background: var(--xpulse-red);
   box-shadow: 0 0 14px rgba(215, 25, 32, 0.7);
@@ -585,9 +617,13 @@ main {
 
 @media (max-width: 760px) {
   .hero-wafer-stage {
-    bottom: -200px;
-    width: 120vw;
-    margin-left: -60vw;
+    --wafer-size: 64vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wafer-rays {
+    animation: none;
   }
 }
 

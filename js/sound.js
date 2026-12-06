@@ -20,6 +20,9 @@ const SiteSound = (function () {
   let spatialMusicBus = null; // ...and the instruments that move around your head (piano) into this
 
   const FULL_VOLUME = 0.55;
+  // Only the ambient hum plays (his choice, Dec 2026). Set to true to bring back
+  // the clicks, whooshes, entrance boom and F1 beeps.
+  const SOUND_EFFECTS_ARE_ENABLED = false;
 
   // Notes of the chord, in hertz (D, A, D, F#, A: a warm, hopeful D major chord).
   const CHORD_NOTES = [73.42, 110.0, 146.83, 185.0, 220.0];
@@ -154,6 +157,9 @@ const SiteSound = (function () {
 
   // A tiny soft "tick" when the mouse moves onto a button or link.
   function playHoverTick() {
+    if (!SOUND_EFFECTS_ARE_ENABLED) {
+      return;
+    }
     if (!soundIsOn) {
       return;
     }
@@ -173,6 +179,9 @@ const SiteSound = (function () {
 
   // A deep "boom" when the visitor clicks Enter.
   function playEnterBoom() {
+    if (!SOUND_EFFECTS_ARE_ENABLED) {
+      return;
+    }
     const now = audioContext.currentTime;
     const boom = audioContext.createOscillator();
     const boomVolume = audioContext.createGain();
@@ -189,6 +198,9 @@ const SiteSound = (function () {
 
   // A soft "whoosh" of filtered noise, e.g. when the projects start sliding sideways.
   function playWhoosh() {
+    if (!SOUND_EFFECTS_ARE_ENABLED) {
+      return;
+    }
     if (!soundIsOn) {
       return;
     }
@@ -218,6 +230,9 @@ const SiteSound = (function () {
 
   // A short beep, used by the F1 start lights. Higher pitch for "lights out".
   function playBeep(isFinalBeep) {
+    if (!SOUND_EFFECTS_ARE_ENABLED) {
+      return;
+    }
     if (!soundIsOn) {
       return;
     }

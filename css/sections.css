@@ -294,8 +294,9 @@
 
 .ownership-line {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 10px;
+  /* Stop at the centre of the last step's square, so the line ends on a node. */
+  right: calc(100% / 7 - 10px);
   top: 9px;
   height: 2px;
   background: var(--line);
@@ -1061,8 +1062,16 @@ body.sound-is-on .vinyl {
 }
 
 /* Tall card: a height bar from 5 ft to 7 ft */
-.tall-card {
+/* The tall card is kept short; the tiny "Me" clip sits in the space on its right. */
+.tall-row {
   grid-column: span 6;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tall-card {
+  flex: 0 1 66%;
 }
 
 .height-bar {
@@ -1498,8 +1507,8 @@ kbd {
   .ownership-line {
     left: 9px;
     right: auto;
-    top: 0;
-    bottom: 0;
+    top: 10px;
+    bottom: 10px;
     width: 2px;
     height: auto;
   }
@@ -1666,16 +1675,8 @@ kbd {
 }
 
 /* ---------- Tiny looping clip at the end of "Beyond work" ---------- */
-/* Sits beside the La La Land line, on the left, away from the floating contact buttons. */
-.beyond-closing {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: clamp(28px, 5vw, 72px);
-}
-
 .tiny-clip {
-  flex: none;
+  flex: 1;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -1691,7 +1692,7 @@ kbd {
   border-radius: 14px;
   background: var(--line);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-  transform-origin: left center;
+  transform-origin: center;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -1723,7 +1724,11 @@ kbd {
     padding-top: 18px;
     background: var(--wall-shadow);
   }
-  .beyond-closing {
-    align-items: center;
+  .tall-row {
+    flex-direction: column;
+  }
+  .tall-card {
+    flex-basis: auto;
+    width: 100%;
   }
 }

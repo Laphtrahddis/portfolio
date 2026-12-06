@@ -416,6 +416,8 @@ const Sections = (function () {
       "</article>" +
 
       // Tall card: a height bar from 5 ft to 7 ft with a red marker at his height
+      // Tall card and, to its right, the tiny clip share one full-width row.
+      '<div class="tall-row">' +
       '<article class="bento-card tall-card reveal-up">' +
       '<h3 class="bento-title">' + safe(content.tall.title) + "</h3>" +
       '<div class="height-bar" style="--height-position:' +
@@ -434,6 +436,8 @@ const Sections = (function () {
         .join("") +
       "</ul>" +
       "</article>" +
+      tinyClipHtml(content.tinyClip) +
+      "</div>" +
 
       // F1 start lights: hover to start the sequence
       '<article class="bento-card racing-card reveal-up" id="racing-card">' +
@@ -445,10 +449,7 @@ const Sections = (function () {
       "</article>" +
 
       "</div>" +
-      '<div class="beyond-closing">' +
       quoteHtml("beyondWork", "reveal-up") +
-      tinyClipHtml(content.tinyClip) +
-      "</div>" +
       "</div>";
   }
 

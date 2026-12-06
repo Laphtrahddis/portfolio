@@ -150,6 +150,34 @@
     tiltWaferZ(-18 + across * 16);
   });
 
+  // ---------- A pixel "S" writes itself on the wafer, fades, and comes back ----------
+  // The S is drawn on a 7 x 9 patch in the middle of the 15 x 15 die grid.
+  // Each pair is (column, row) inside that patch, listed in pen-stroke order.
+  const LETTER_S_STROKE = [
+    [6, 1], [5, 1], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 1], [1, 1],
+    [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [4, 4], [4, 5], [5, 5],
+    [5, 6], [6, 6], [5, 7], [6, 7], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 7], [1, 7],
+  ];
+  const WAFER_COLUMNS = 15;
+  const PATCH_LEFT = 4;
+  const PATCH_TOP = 3;
+  const waferDies = heroWafer.children;
+  const letterDies = LETTER_S_STROKE.map(function (cell) {
+    const dieIndex = (PATCH_TOP + cell[1]) * WAFER_COLUMNS + (PATCH_LEFT + cell[0]);
+    return waferDies[dieIndex];
+  });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const letterTimeline = gsap.timeline({ repeat: -1, repeatDelay: 2.5, delay: 3 });
+    letterDies.forEach(function (die, order) {
+      letterTimeline.call(function () { die.classList.add("is-lit"); }, null, order * 0.05);
+    });
+    const fadeStart = letterDies.length * 0.05 + 1.6; // hold the full S for a moment
+    letterDies.forEach(function (die, order) {
+      letterTimeline.call(function () { die.classList.remove("is-lit"); }, null, fadeStart + order * 0.03);
+    });
+  }
+
   // ---------- Magnetic buttons: they lean a little towards the cursor ----------
   if (window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".magnetic, .project-link").forEach(function (button) {

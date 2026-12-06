@@ -221,7 +221,7 @@ const SITE_CONTENT = {
       ],
     },
     tall: {
-      title: "Yes, I'm tall. 6′5″ tall.",
+      title: "Yes, I'm tall.",
       jokes: [
         "No, I don't play basketball.",
         "And please don't ask what the weather is like up here.",
@@ -234,12 +234,12 @@ const SITE_CONTENT = {
       text:
         "Big F1 fan. And as a kid: GTA, Minecraft, CS, Valorant, Fortnite, Rocket League.",
     },
-    // Tiny looping clip at the end of the section (no sound). Leave video empty to hide it.
+    // Tiny looping clip, right of the tall card (no sound). Leave video empty to hide it.
     tinyClip: {
       video: "images/pikachu.mp4",
       videoWebm: "images/pikachu.webm",
       poster: "images/pikachu-poster.jpg",
-      caption: "Me, in Japan.",
+      caption: "Me",
     },
   },
 
