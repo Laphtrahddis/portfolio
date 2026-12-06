@@ -384,12 +384,16 @@ main {
 }
 
 .hero-role {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 26px;
+}
+
+.hero-role-dot {
+  color: var(--xpulse-red);
 }
 
 .hero-headline {
