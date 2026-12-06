@@ -78,6 +78,11 @@
       });
   }
 
+  // Every "2026"-style year on the page follows the visitor's clock, so it never goes stale.
+  document.querySelectorAll(".current-year").forEach(function (yearSlot) {
+    yearSlot.textContent = new Date().getFullYear();
+  });
+
   function leaveEntrance(withSound, clickEvent) {
     // A ripple runs through the wafer dots from wherever the visitor clicked.
     const rippleX = clickEvent && clickEvent.clientX ? clickEvent.clientX : window.innerWidth / 2;
@@ -90,17 +95,19 @@
       updateSoundToggle();
     }
 
+    // The page waits at the bottom behind the entrance screen; rewind it to the top
+    // while the entrance slides away, and bring in the hero just before it lands.
+    document.body.classList.remove("is-locked");
+    SmoothScroll.rewindToTop();
     gsap.to(entrance, {
       yPercent: -100,
       duration: 1.1,
       ease: "expo.inOut",
       onComplete: function () {
         entrance.remove();
-        document.body.classList.remove("is-locked");
-        SmoothScroll.start();
       },
     });
-    gsap.delayedCall(0.6, showHero);
+    gsap.delayedCall(SmoothScroll.rewindSeconds - 0.5, showHero);
   }
 
   enterWithSoundButton.addEventListener("click", function (event) {

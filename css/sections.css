@@ -115,8 +115,9 @@
    4. HOW I WORK: the section is several screens tall; the stage
    sticks to the screen while statements swap as you scroll.
    ============================================================ */
+/* Each statement gets about one screen of scrolling, so it can be read calmly. */
 .how-i-work {
-  height: calc(var(--statement-count, 4) * 75vh + 30vh);
+  height: calc(var(--statement-count, 4) * 100vh + 30vh);
 }
 
 .statements-stage {
@@ -279,6 +280,15 @@
 /* The ownership journey: a line that fills in red as you scroll, lighting each step. */
 .ownership {
   margin-top: clamp(80px, 12vh, 130px);
+}
+
+/* The intern line under "I own features end to end." */
+.ownership-note {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 .ownership-title {
@@ -825,29 +835,56 @@
   fill: #f4efe4;
 }
 
-/* Movies: a film strip */
-.film-strip {
+/* Movies: four small posters, one per film */
+.film-posters {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 18px 0 6px;
-  padding: 14px 10px;
-  border-radius: 8px;
-  /* warm sand film strip with little sprocket holes along the top edge */
-  background: #ebe2d3
-    radial-gradient(circle, #f9f6f0 2.2px, transparent 2.7px) 0 3px / 14px 100% repeat-x;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 18px;
 }
 
-.film-frame {
-  padding: 12px 14px;
-  border-radius: 6px;
-  background: #fffdf8;
-  border-left: 3px solid var(--xpulse-red);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: 0 4px 10px -6px rgba(40, 30, 20, 0.35);
+.film-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  padding: 12px 12px 14px;
+  border-radius: 8px;
+  background: var(--poster-colour);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(20, 15, 10, 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A thin red line on every poster, like a festival sticker */
+.film-poster::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42%;
+  height: 2px;
+  background: var(--xpulse-red);
+  opacity: 0.9;
+}
+
+.film-poster:hover {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+
+.film-year {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.film-name {
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 /* PC build receipt */
@@ -876,9 +913,11 @@
   font-size: 15px;
 }
 
-.receipt-check {
-  color: #23a55a;
-  font-weight: 700;
+.receipt-part {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 /* YouTube watchlist */
@@ -1730,5 +1769,29 @@ kbd {
   .tall-card {
     flex-basis: auto;
     width: 100%;
+  }
+}
+
+/* Skills: the word "Skills" is the big one here, "What's on the chip." is the small line. */
+#skills .section-label {
+  font-size: clamp(40px, 5.6vw, 84px);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+#skills .section-title {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  /* Two posters per row on phones, so the film names fit. */
+  .film-posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .film-poster {
+    aspect-ratio: 4 / 3;
   }
 }

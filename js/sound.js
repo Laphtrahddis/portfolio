@@ -21,7 +21,7 @@ const SiteSound = (function () {
 
   const FULL_VOLUME = 0.55;
   // Only the ambient hum plays (his choice, Dec 2026). Set to true to bring back
-  // the clicks, whooshes, entrance boom and F1 beeps.
+  // the clicks, whooshes and entrance boom. (The F1 beeps always play.)
   const SOUND_EFFECTS_ARE_ENABLED = false;
 
   // Notes of the chord, in hertz (D, A, D, F#, A: a warm, hopeful D major chord).
@@ -229,10 +229,8 @@ const SiteSound = (function () {
   }
 
   // A short beep, used by the F1 start lights. Higher pitch for "lights out".
+  // The F1 start-light beeps stay on (he asked for them back).
   function playBeep(isFinalBeep) {
-    if (!SOUND_EFFECTS_ARE_ENABLED) {
-      return;
-    }
     if (!soundIsOn) {
       return;
     }

@@ -43,7 +43,7 @@ const SITE_CONTENT = {
       {
         headline: "I write everything down.",
         detail:
-          "Old school. Every requirement, decision and fix goes into notes, so nothing gets lost and nobody has to explain things twice.",
+          "I'm old school, and I work like pointers in C: I don't keep information in my head, I write it down and point to it. Call it a flaw or a superpower, but nothing gets lost, and nobody has to explain things to me twice.",
       },
       {
         headline: "I think through every scenario before I reply.",
@@ -51,7 +51,7 @@ const SITE_CONTENT = {
           "Edge cases first, answer second. You get one complete reply instead of five follow-ups.",
       },
       {
-        headline: "I use AI to make work smooth.",
+        headline: "I use AI to work far more efficiently.",
         detail:
           "AI-assisted workflows for scripting, debugging and documentation, always with backups and checks before anything touches production.",
       },
@@ -70,6 +70,8 @@ const SITE_CONTENT = {
       { title: "Trainee Product Engineer", dates: "Jul 2025 – Jul 2026" },
     ],
     ownershipTitle: "I own features end to end.",
+    ownershipNote:
+      "Even as an intern, I was the only one handling a client on my own: from the first meeting all the way to production.",
     ownershipSteps: [
       "Client meeting",
       "Requirements",
@@ -163,7 +165,7 @@ const SITE_CONTENT = {
       "Friends call me reliable, helpful and very emotional. I care a lot about my people, movies hit me hard, and I take my work personally.",
     bike: {
       title: "Hero XPulse. Red, obviously.",
-      text: "The red on this whole site is my bike. Click the card.",
+      text: "The red on this whole site is my bike.",
     },
     mountain: {
       title: "I've never climbed a mountain. Yet.",
@@ -172,20 +174,28 @@ const SITE_CONTENT = {
     },
     movies: {
       title: "Films that hit hard",
-      favourites: ["Rockstar", "La La Land", "Interstellar", "Shutter Island"],
-      director: "Favourite director: Imtiaz Ali",
+      // Each film becomes a small poster. colour = the poster's background.
+      favourites: [
+        { name: "Rockstar", year: 2011, colour: "#a5161c" },
+        { name: "La La Land", year: 2016, colour: "#1d2b4f" },
+        { name: "Interstellar", year: 2014, colour: "#141414" },
+        { name: "Shutter Island", year: 2010, colour: "#46524b" },
+      ],
       note: "I used to document my life on video, edited in HitFilm Express.",
     },
     pcBuild: {
       title: "The PC that never came home",
+      intro:
+        "Linus Tech Tips made me fall for PC building. At the end of 10th grade I ordered every part for my first build.",
+      // Shown as a short spec sheet: [part, what it was]
       parts: [
-        "AMD AM4 processor",
-        "AMD Radeon RX 570 GPU",
-        "AM4 motherboard",
-        "550 W 80+ Bronze PSU",
-        "A really nice case",
+        ["CPU", "AMD, AM4"],
+        ["GPU", "Radeon RX 570"],
+        ["Board", "AM4"],
+        ["Power", "550 W Bronze"],
+        ["Case", "A really nice one"],
       ],
-      story: "I bought every part. Then COVID happened, and I had to buy a laptop instead.",
+      story: "Then COVID hit and the order never arrived. I still want to build it.",
     },
     watchlist: {
       title: "My YouTube",

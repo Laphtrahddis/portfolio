@@ -12,6 +12,12 @@ const SmoothScroll = (function () {
   gsap.registerPlugin(ScrollTrigger);
 
   // ---------- Smooth scrolling ----------
+  // Every visit starts at the very bottom of the page, blurred behind the entrance
+  // screen (his idea). Enter then rewinds the whole page up to the top.
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
   const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(function (timeInSeconds) {
@@ -324,15 +330,47 @@ const SmoothScroll = (function () {
     });
   }
 
+  // The sideways Projects pin is created after "How I work" in this file, but sits
+  // above it on the page. Sorting makes ScrollTrigger measure them top to bottom,
+  // so the pin's extra scroll length is counted before "How I work" is measured.
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
+
   // Fonts and images can change the page height after loading: re-measure.
   window.addEventListener("load", function () {
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
+    jumpToBottom();
   });
+
+  function jumpToBottom() {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    lenis.scrollTo(document.documentElement.scrollHeight, { immediate: true, force: true });
+    ScrollTrigger.update();
+  }
+  jumpToBottom();
+
+  const REWIND_SECONDS = 2.4;
 
   return {
     start: function () {
       lenis.start();
     },
+    // Glides from wherever the page is (the bottom, at first) up to the top.
+    rewindToTop: function () {
+      lenis.start();
+      lenis.scrollTo(0, {
+        duration: REWIND_SECONDS,
+        force: true,
+        easing: function (progress) {
+          // ease in and out, so the trip starts and lands softly
+          return progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        },
+      });
+    },
+    rewindSeconds: REWIND_SECONDS,
     scrollBy: function (pixels) {
       lenis.scrollTo(window.scrollY + pixels, { duration: 1.4 });
     },

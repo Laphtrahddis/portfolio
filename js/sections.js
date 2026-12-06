@@ -175,6 +175,7 @@ const Sections = (function () {
       '<div class="wins">' + highlightsHtml + "</div>" +
       '<div class="ownership">' +
       '<h3 class="ownership-title reveal-up">' + safe(content.ownershipTitle) + "</h3>" +
+      (content.ownershipNote ? '<p class="ownership-note reveal-up">' + safe(content.ownershipNote) + "</p>" : "") +
       '<div class="ownership-track">' +
       '<span class="ownership-line"><span class="ownership-line-fill"></span></span>' +
       '<ol class="ownership-steps">' + stepsHtml + "</ol>" +
@@ -278,13 +279,18 @@ const Sections = (function () {
 
     const moviesHtml = content.movies.favourites
       .map(function (movie) {
-        return '<li class="film-frame">' + safe(movie) + "</li>";
+        return (
+          '<li class="film-poster" style="--poster-colour:' + safe(movie.colour) + '">' +
+          '<span class="film-year">' + safe(movie.year) + "</span>" +
+          '<span class="film-name">' + safe(movie.name) + "</span>" +
+          "</li>"
+        );
       })
       .join("");
 
     const partsHtml = content.pcBuild.parts
       .map(function (part) {
-        return '<li><span>' + safe(part) + '</span><span class="receipt-check">✓</span></li>';
+        return '<li><span class="receipt-part">' + safe(part[0]) + "</span><span>" + safe(part[1]) + "</span></li>";
       })
       .join("");
 
@@ -360,8 +366,7 @@ const Sections = (function () {
       // Movies
       '<article class="bento-card movies-card reveal-up">' +
       '<h3 class="bento-title">' + safe(content.movies.title) + "</h3>" +
-      '<ul class="film-strip">' + moviesHtml + "</ul>" +
-      '<p class="bento-text">' + safe(content.movies.director) + "</p>" +
+      '<ul class="film-posters">' + moviesHtml + "</ul>" +
       '<p class="bento-text bento-text-soft">' + safe(content.movies.note) + "</p>" +
       "</article>" +
 
@@ -369,6 +374,7 @@ const Sections = (function () {
       '<article class="bento-card receipt-card reveal-up">' +
       '<p class="receipt-head">ORDER #2020 · PC BUILD</p>' +
       '<h3 class="bento-title">' + safe(content.pcBuild.title) + "</h3>" +
+      '<p class="bento-text">' + safe(content.pcBuild.intro) + "</p>" +
       '<ul class="receipt-parts">' + partsHtml + "</ul>" +
       '<p class="bento-text">' + safe(content.pcBuild.story) + "</p>" +
       "</article>" +
