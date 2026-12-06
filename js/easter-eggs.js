@@ -20,6 +20,12 @@
     "font: 14px 'Inter Tight', sans-serif; color: #6b6862;"
   );
 
+  const consoleQuote = SITE_CONTENT.quotes.console;
+  console.log(
+    "%c“" + consoleQuote.text + "” — " + consoleQuote.source,
+    "font: italic 13px 'Inter Tight', sans-serif; color: #6b6862;"
+  );
+
   // ---------- 2. Tab title ----------
   const normalTitle = document.title;
   let welcomeBackTimer = null;

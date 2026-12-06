@@ -88,6 +88,13 @@
   });
 
   ScrollTrigger.create({
+    trigger: "#projects",
+    start: "top top",
+    end: "bottom 90%",
+    toggleClass: { targets: dock, className: "is-tucked" },
+  });
+
+  ScrollTrigger.create({
     trigger: "#contact",
     start: "top 45%",
     onEnter: function () {

@@ -60,6 +60,57 @@
   box-shadow: 0 24px 48px -32px rgba(30, 24, 18, 0.35);
 }
 
+/* ---------- Lines from films and songs ---------- */
+.site-quote {
+  max-width: 560px;
+  margin-top: 64px;
+  padding-left: 18px;
+  border-left: 2px solid var(--xpulse-red);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.site-quote blockquote {
+  font-style: italic;
+}
+
+.site-quote figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Smaller version inside a card */
+.card-quote {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+/* Bottom-left corner of the pinned "How I work" stage */
+.stage-quote {
+  position: absolute;
+  left: var(--page-padding);
+  bottom: 40px;
+  margin: 0;
+}
+
+/* Bottom-right of the pinned projects screen */
+.projects-quote {
+  position: absolute;
+  right: var(--page-padding);
+  top: 110px;
+  margin: 0;
+  max-width: 340px;
+  font-size: 15px;
+}
+
+.contact-quote {
+  margin: 0 0 64px;
+}
+
 /* ============================================================
    4. HOW I WORK: the section is several screens tall; the stage
    sticks to the screen while statements swap as you scroll.
@@ -727,6 +778,52 @@
   stroke-linejoin: round;
 }
 
+/* Night: after 7 PM for the visitor, the mountain card turns into a starry night (main.js adds .is-night) */
+.night-sky {
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.mountain-card.is-night {
+  background: #1d1b19;
+  border-color: #1d1b19;
+}
+
+.mountain-card.is-night .night-sky {
+  opacity: 1;
+}
+
+.mountain-card.is-night .bento-title {
+  color: var(--paper);
+}
+
+.mountain-card.is-night .bento-text,
+.mountain-card.is-night .site-quote {
+  color: #b9b4ab;
+}
+
+.mountain-card.is-night .mountain-back {
+  fill: #3a3633;
+}
+
+.mountain-card.is-night .mountain-front {
+  fill: #4b4642;
+}
+
+.star {
+  fill: #fff;
+  animation: twinkle 2.8s ease-in-out var(--twinkle-delay) infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+.moon {
+  fill: #f4efe4;
+}
+
 /* Movies: a film strip */
 .film-strip {
   list-style: none;
@@ -931,6 +1028,109 @@ body.sound-is-on .equaliser span {
   color: var(--ink-soft);
 }
 
+/* Vinyl record next to the equaliser */
+.music-headline-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.vinyl {
+  width: 86px;
+  height: 86px;
+  animation: vinyl-spin 9s linear infinite;
+}
+
+body.sound-is-on .vinyl {
+  animation-duration: 1.8s; /* roughly 33 rpm while music plays */
+}
+
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-disc { fill: #151413; }
+.vinyl-groove { fill: none; stroke: #2c2a28; stroke-width: 1; }
+.vinyl-label { fill: var(--xpulse-red); }
+.vinyl-hole { fill: var(--paper); }
+.vinyl-shine { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 3; stroke-linecap: round; }
+.vinyl-text {
+  font: 800 11px "Inter Tight", sans-serif;
+  fill: #fff;
+  text-anchor: middle;
+}
+
+/* Tall card: a height bar from 5 ft to 7 ft */
+.tall-card {
+  grid-column: span 6;
+}
+
+.height-bar {
+  position: relative;
+  height: 14px;
+  margin: 46px 0 40px;
+  border-radius: 999px;
+  background: #ebe7e0;
+}
+
+.height-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--height-position);
+  border-radius: inherit;
+  background: var(--xpulse-red);
+}
+
+.height-marker {
+  position: absolute;
+  top: 50%;
+  left: var(--height-position);
+  width: 4px;
+  height: 34px;
+  margin: -17px 0 0 -2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.height-marker-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.height-tick {
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.tall-jokes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-size: 17px;
+}
+
+.tall-jokes li::before {
+  content: "→ ";
+  color: var(--xpulse-red);
+  font-weight: 700;
+}
+
 /* F1 start lights */
 .start-lights {
   display: flex;
@@ -1008,6 +1208,11 @@ body.sound-is-on .equaliser span {
   margin-top: -122px; /* half its height, so it sits in the middle of the right edge */
   opacity: 0; /* contact-dock.js fades it in once the hero scrolls away */
   transform: translateX(30px);
+}
+
+/* While the projects slide sideways, the dock steps aside so it doesn't cover the cards. */
+.contact-dock.is-tucked {
+  visibility: hidden;
 }
 
 .dock-button {
@@ -1338,6 +1543,17 @@ kbd {
 
   .music-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .music-headline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stage-quote,
+  .projects-quote {
+    position: static;
+    margin-top: 40px;
   }
 
 }

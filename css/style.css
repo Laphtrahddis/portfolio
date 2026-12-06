@@ -341,6 +341,7 @@ main {
 
 .hero {
   position: relative;
+  overflow: clip; /* the 3D wafer is cut off at the bottom of the hero, like a rising sun */
   min-height: 100vh;
   padding: 0 var(--page-padding);
   display: flex;
@@ -440,8 +441,24 @@ main {
   perspective: 1000px;
 }
 
+/* chip-body only tilts; chip-flipper turns the card over; each face is a white card. */
 .chip-body {
   position: relative;
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+}
+
+.chip-flipper {
+  position: relative;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.chip-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.chip-face {
   padding: 30px 32px 28px;
   border-radius: 18px;
   background: #fcfbf8;
@@ -450,8 +467,200 @@ main {
   box-shadow:
     0 40px 70px -40px rgba(40, 30, 20, 0.45),
     0 14px 28px -18px rgba(40, 30, 20, 0.25);
-  transition: transform 0.25s ease-out;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.chip-face-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.chip-qr {
+  width: min(190px, 60%);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.chip-back-text {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.chip-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.chip-bottom-row .chip-status {
+  margin-top: 0;
+}
+
+.chip-flip-button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.chip-flip-button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Optional photo at the top of the card (SITE_CONTENT.photo). */
+.chip-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 340px;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 22px;
+  border-radius: 12px;
+}
+
+/* ---------- 3D silicon wafer at the bottom of the hero ---------- */
+.hero-wafer-stage {
+  position: absolute;
+  left: 50%;
+  bottom: -330px;
+  width: min(720px, 70vw);
+  aspect-ratio: 1;
+  margin-left: calc(min(720px, 70vw) / -2);
+  perspective: 1400px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-wafer {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 3px;
+  padding: 4%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(145deg, #e9e6e0, #cfcac1 60%, #e2ded7);
+  box-shadow:
+    0 0 0 6px #ddd8cf,
+    0 60px 80px -30px rgba(40, 30, 20, 0.35);
+  transform: rotateX(62deg) rotateZ(-18deg);
   transform-style: preserve-3d;
+  pointer-events: auto;
+  /* the flat edge every real wafer has ("the flat"), cut with a clip-path */
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 93%);
+}
+
+.wafer-die {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(120, 110, 95, 0.18);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.wafer-die:hover {
+  background: var(--xpulse-red);
+  box-shadow: 0 0 14px rgba(215, 25, 32, 0.7);
+  transition: background 0s, box-shadow 0s;
+}
+
+@media (max-width: 760px) {
+  .hero-wafer-stage {
+    bottom: -200px;
+    width: 120vw;
+    margin-left: -60vw;
+  }
+}
+
+/* ---------- The road down the left edge ---------- */
+.page-road {
+  position: fixed;
+  left: 22px;
+  top: 110px;
+  bottom: 70px;
+  z-index: 40;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 14px);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.page-road.is-visible {
+  opacity: 1;
+}
+
+.road-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--xpulse-red);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* The tiny bike: a red dot with a soft halo, riding down the road. */
+.road-bike {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--xpulse-red);
+  box-shadow: 0 0 0 4px rgba(215, 25, 32, 0.18), 0 0 14px rgba(215, 25, 32, 0.5);
+}
+
+@media (max-width: 760px) {
+  .page-road {
+    display: none;
+  }
+}
+
+/* ---------- Entrance quote ---------- */
+.entrance-quote {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  width: min(560px, 86vw);
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.entrance-quote blockquote {
+  font-style: italic;
+}
+
+.entrance-quote figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 /* Metal pins on the left and right edges, drawn with a repeating stripe. */
@@ -465,6 +674,10 @@ main {
 
 .chip-pins-left {
   left: -13px;
+}
+
+.chip-pins {
+  z-index: -1;
 }
 
 .chip-pins-right {

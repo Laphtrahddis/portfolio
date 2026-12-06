@@ -20,6 +20,7 @@ so the site never depends on another server.
 | `js/easter-eggs.js` | Hidden details: DevTools console message, tab title on leave/return, live India clock (footer), keyboard shortcuts (M, R, ?), type "xpulse" for a bike ride, time-of-day greeting. |
 | `js/wafer.js` | Background canvas: silicon-wafer dots that react to the cursor, ripples, idle laser scan. |
 | `js/cursor.js` | Custom cursor (mouse devices only) and hover ticks. |
+| `images/linkedin-qr.svg` | QR code on the back of the resume card (regenerate with Python `qrcode` if the LinkedIn URL changes). |
 | `css/style.css` | Base styles, colours, entrance, top bar, hero, chip resume card. |
 | `css/sections.css` | Styles for every section below the hero, plus phone layouts. |
 | `resume/Siddharth_Pal_Resume.pdf` | The public resume (no phone number). Replace this file to update the download. |
@@ -39,7 +40,8 @@ Hero → Experience → Skills → Projects → How I work → Beyond work → (
 Readable, human-style code: descriptive variable names, short comments explaining *why*, no clever one-liners.
 
 ## Common changes
-- **Change text:** edit `js/content.js`.
+- **Change text:** edit `js/content.js` (includes `quotes`: film/music lines placed around the site, and `photo`).
+- **Add the photo:** put it in `images/` and set `SITE_CONTENT.photo` to its path; it appears at the top of the resume card.
 - **Add a project:** add an object to `SITE_CONTENT.projects.items` (pictures: `wafer`, `coins`, `brackets`, or add a new SVG in `PROJECT_PICTURES` in `sections.js`).
 - **Add the video message:** put the unlisted YouTube video ID in `SITE_CONTENT.video.youtubeVideoId`. The section appears automatically.
 - **Add a section:** text in `content.js` → empty `<section id>` in `index.html` → `renderX()` in `sections.js` → styles in `sections.css` → nav link in `index.html`.

@@ -91,6 +91,60 @@ const SmoothScroll = (function () {
     },
   });
 
+  // ---------- The road: the red line fills and the bike rides down as you scroll ----------
+  const roadFill = document.getElementById("road-fill");
+  const roadBike = document.getElementById("road-bike");
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate: function (trigger) {
+      roadFill.style.transform = "scaleY(" + trigger.progress + ")";
+      roadBike.style.top = trigger.progress * 100 + "%";
+    },
+  });
+
+  // ---------- Headings "decode" like a terminal when they appear ----------
+  const SCRAMBLE_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*<>/01";
+
+  function decodeText(element) {
+    const finalText = element.dataset.finalText;
+    const totalFrames = 28;
+    let frame = 0;
+    function drawFrame() {
+      frame++;
+      // Letters before this position are already correct; the rest are random.
+      const settledLetters = Math.floor((frame / totalFrames) * finalText.length);
+      let shownText = "";
+      for (let letterIndex = 0; letterIndex < finalText.length; letterIndex++) {
+        const letter = finalText[letterIndex];
+        if (letterIndex < settledLetters || letter === " ") {
+          shownText += letter;
+        } else {
+          shownText += SCRAMBLE_CHARACTERS[Math.floor(Math.random() * SCRAMBLE_CHARACTERS.length)];
+        }
+      }
+      element.textContent = shownText;
+      if (frame < totalFrames) {
+        requestAnimationFrame(drawFrame);
+      } else {
+        element.textContent = finalText;
+      }
+    }
+    drawFrame();
+  }
+
+  document.querySelectorAll("[data-decode]").forEach(function (element) {
+    element.dataset.finalText = element.textContent;
+    ScrollTrigger.create({
+      trigger: element,
+      start: "top 90%",
+      once: true,
+      onEnter: function () {
+        decodeText(element);
+      },
+    });
+  });
+
   // ---------- Cards and text slide up as they come into view ----------
   ScrollTrigger.batch(".reveal-up", {
     start: "top 88%",

@@ -74,6 +74,7 @@
       }, "-=0.9")
       .add(function () {
         scrollNudgeButton.classList.add("is-ready");
+        document.getElementById("page-road").classList.add("is-visible");
       });
   }
 
@@ -122,6 +123,56 @@
   chipCard.addEventListener("pointerleave", function () {
     chipBody.style.transform = "";
   });
+
+  // ---------- Flip the resume card to its back (LinkedIn QR code) and back again ----------
+  const chipFlipper = document.getElementById("chip-flipper");
+  document.getElementById("chip-flip-to-back").addEventListener("click", function () {
+    chipFlipper.classList.add("is-flipped");
+    SiteSound.playWhoosh();
+  });
+  document.getElementById("chip-flip-to-front").addEventListener("click", function () {
+    chipFlipper.classList.remove("is-flipped");
+    SiteSound.playWhoosh();
+  });
+
+  // ---------- The 3D wafer in the hero tilts a little with the mouse ----------
+  const heroWafer = document.getElementById("hero-wafer");
+  const tiltWaferX = gsap.quickTo(heroWafer, "rotationX", { duration: 0.8, ease: "power3.out" });
+  const tiltWaferZ = gsap.quickTo(heroWafer, "rotationZ", { duration: 0.8, ease: "power3.out" });
+  gsap.set(heroWafer, { rotationX: 62, rotationZ: -18 });
+  window.addEventListener("pointermove", function (event) {
+    if (window.scrollY > window.innerHeight) {
+      return; // the hero is off screen, no need to move it
+    }
+    const across = event.clientX / window.innerWidth - 0.5; // -0.5 (left) to 0.5 (right)
+    const down = event.clientY / window.innerHeight - 0.5;
+    tiltWaferX(62 - down * 10);
+    tiltWaferZ(-18 + across * 16);
+  });
+
+  // ---------- Magnetic buttons: they lean a little towards the cursor ----------
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".magnetic, .project-link").forEach(function (button) {
+      const moveX = gsap.quickTo(button, "x", { duration: 0.4, ease: "power3.out" });
+      const moveY = gsap.quickTo(button, "y", { duration: 0.4, ease: "power3.out" });
+      button.addEventListener("pointermove", function (event) {
+        const box = button.getBoundingClientRect();
+        // 30% of the distance from the button's centre to the cursor
+        moveX((event.clientX - (box.left + box.width / 2)) * 0.3);
+        moveY((event.clientY - (box.top + box.height / 2)) * 0.3);
+      });
+      button.addEventListener("pointerleave", function () {
+        moveX(0);
+        moveY(0);
+      });
+    });
+  }
+
+  // ---------- Night sky on the mountain card (visitor's evening and night) ----------
+  const visitorHour = new Date().getHours();
+  if (visitorHour >= 19 || visitorHour < 6) {
+    document.getElementById("mountain-card").classList.add("is-night");
+  }
 
   // ---------- Gentle scroll nudge ----------
   // Scrolls down most of one screen, smoothly, so visitors see that the page continues.

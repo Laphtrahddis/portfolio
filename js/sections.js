@@ -21,7 +21,22 @@ const Sections = (function () {
   }
 
   function sectionLabel(text) {
-    return '<p class="section-label"><span class="label-die"></span>' + safe(text) + "</p>";
+    return '<p class="section-label"><span class="label-die"></span><span class="label-text" data-decode>' +
+      safe(text) + "</span></p>";
+  }
+
+  // A small line from a film or song, with its source. place = a key of SITE_CONTENT.quotes.
+  function quoteHtml(place, extraClass) {
+    const quote = SITE_CONTENT.quotes[place];
+    if (!quote) {
+      return "";
+    }
+    return (
+      '<figure class="site-quote ' + (extraClass || "") + '">' +
+      "<blockquote>“" + safe(quote.text) + "”</blockquote>" +
+      "<figcaption>" + safe(quote.source) + "</figcaption>" +
+      "</figure>"
+    );
   }
 
   // ---------- Small hand-drawn pictures (SVG) used on the project cards ----------
@@ -94,6 +109,7 @@ const Sections = (function () {
       sectionLabel(content.label) +
       '<div class="statements">' + statementsHtml + "</div>" +
       '<div class="statement-progress" aria-hidden="true">' + progressDies + "</div>" +
+      quoteHtml("howIWork", "stage-quote") +
       "</div>";
   }
 
@@ -149,7 +165,7 @@ const Sections = (function () {
       sectionLabel(content.label) +
       '<div class="experience-header reveal-up">' +
       "<div>" +
-      '<h2 class="section-title">' + safe(content.company) + "</h2>" +
+      '<h2 class="section-title" data-decode>' + safe(content.company) + "</h2>" +
       '<p class="experience-place">' + safe(content.place) + "</p>" +
       "</div>" +
       '<ul class="roles">' + rolesHtml + "</ul>" +
@@ -164,7 +180,7 @@ const Sections = (function () {
       '<ol class="ownership-steps">' + stepsHtml + "</ol>" +
       "</div>" +
       "</div>" +
-
+      quoteHtml("experience", "reveal-up") +
       "</div>";
   }
 
@@ -205,6 +221,7 @@ const Sections = (function () {
       '<p class="projects-intro">' + safe(content.intro) + "</p>" +
       '<p class="projects-hint">' + safe(content.hint) + "</p>" +
       "</div>" +
+      quoteHtml("projects", "projects-quote") +
       '<div class="projects-track">' + cardsHtml + moreCard + "</div>" +
       "</div>";
   }
@@ -231,12 +248,13 @@ const Sections = (function () {
     document.getElementById("skills").innerHTML =
       '<div class="section-inner">' +
       sectionLabel(content.label) +
-      '<h2 class="section-title reveal-up">' + safe(content.title) + "</h2>" +
+      '<h2 class="section-title reveal-up" data-decode>' + safe(content.title) + "</h2>" +
       '<div class="chip-die">' +
       '<span class="die-corner die-corner-top-left"></span>' +
       '<span class="die-corner die-corner-bottom-right"></span>' +
       groupsHtml +
       "</div>" +
+      quoteHtml("skills", "reveal-up") +
       "</div>";
   }
 
@@ -270,6 +288,16 @@ const Sections = (function () {
       })
       .join("");
 
+    // Random-looking but fixed star positions for the night sky (same every visit).
+    let nightStars = "";
+    for (let starIndex = 0; starIndex < 28; starIndex++) {
+      const starX = (starIndex * 97) % 300;
+      const starY = (starIndex * 53) % 70 + 4;
+      const starSize = starIndex % 4 === 0 ? 1.4 : 0.8;
+      nightStars += '<circle cx="' + starX + '" cy="' + starY + '" r="' + starSize +
+        '" class="star" style="--twinkle-delay:' + (starIndex % 7) * 0.4 + 's"/>';
+    }
+
     const music = content.music;
     const topArtistsHtml = music.topArtists
       .map(function (artist) {
@@ -297,7 +325,7 @@ const Sections = (function () {
     document.getElementById("me").innerHTML =
       '<div class="section-inner">' +
       sectionLabel(content.label) +
-      '<h2 class="section-title reveal-up">' + safe(content.title) + "</h2>" +
+      '<h2 class="section-title reveal-up" data-decode>' + safe(content.title) + "</h2>" +
       '<p class="beyond-intro reveal-up">' + safe(content.intro) + "</p>" +
 
       '<div class="bento">' +
@@ -315,8 +343,10 @@ const Sections = (function () {
       "</button>" +
 
       // Mountain: the dream
-      '<article class="bento-card mountain-card reveal-up">' +
+      '<article class="bento-card mountain-card reveal-up" id="mountain-card">' +
       '<svg class="mountain" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+      // Stars and a moon, only visible at night (visitor's local time), see main.js.
+      '<g class="night-sky">' + nightStars + '<circle cx="262" cy="26" r="9" class="moon"/></g>' +
       '<path d="M0 150 L70 70 L105 100 L170 20 L240 95 L270 75 L300 110 L300 150 Z" class="mountain-back"/>' +
       '<path d="M0 150 L90 95 L130 120 L190 60 L300 150 Z" class="mountain-front"/>' +
       '<path d="M20 148 C70 140 80 120 120 118 S160 90 170 70 S168 40 170 22" class="mountain-path" id="mountain-path"/>' +
@@ -324,6 +354,7 @@ const Sections = (function () {
       "</svg>" +
       '<h3 class="bento-title">' + safe(content.mountain.title) + "</h3>" +
       '<p class="bento-text">' + safe(content.mountain.text) + "</p>" +
+      quoteHtml("mountain", "card-quote") +
       "</article>" +
 
       // Movies
@@ -355,7 +386,20 @@ const Sections = (function () {
       '<h3 class="bento-title">' + safe(music.title) + "</h3>" +
       '<p class="bento-text">' + safe(music.subtitle) + "</p>" +
       "</div>" +
+      '<div class="music-headline-right">' +
       '<div class="equaliser" aria-hidden="true">' + equaliserBars + "</div>" +
+      // A vinyl record: spins slowly, and faster while the site's sound is on.
+      '<svg class="vinyl" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<circle cx="50" cy="50" r="49" class="vinyl-disc"/>' +
+      '<circle cx="50" cy="50" r="40" class="vinyl-groove"/>' +
+      '<circle cx="50" cy="50" r="33" class="vinyl-groove"/>' +
+      '<circle cx="50" cy="50" r="26" class="vinyl-groove"/>' +
+      '<circle cx="50" cy="50" r="17" class="vinyl-label"/>' +
+      '<text x="50" y="54" class="vinyl-text">SP</text>' +
+      '<circle cx="50" cy="50" r="2" class="vinyl-hole"/>' +
+      '<path d="M50 3 A47 47 0 0 1 90 26" class="vinyl-shine"/>' +
+      "</svg>" +
+      "</div>" +
       "</div>" +
       '<div class="music-grid">' +
       '<div class="music-stat">' +
@@ -368,6 +412,27 @@ const Sections = (function () {
       '<div><p class="music-list-title">Top artists</p><ol class="music-list">' + topArtistsHtml + "</ol></div>" +
       '<div><p class="music-list-title">Top songs</p><ol class="music-list music-songs">' + topSongsHtml + "</ol></div>" +
       "</div>" +
+      quoteHtml("music", "card-quote") +
+      "</article>" +
+
+      // Tall card: a height bar from 5 ft to 7 ft with a red marker at his height
+      '<article class="bento-card tall-card reveal-up">' +
+      '<h3 class="bento-title">' + safe(content.tall.title) + "</h3>" +
+      '<div class="height-bar" style="--height-position:' +
+      ((content.tall.heightInInches - 60) / 24 * 100).toFixed(1) + '%">' +
+      '<span class="height-fill"></span>' +
+      '<span class="height-marker"><span class="height-marker-label">me</span></span>' +
+      '<span class="height-tick" style="left:0%">5′</span>' +
+      '<span class="height-tick" style="left:50%">6′</span>' +
+      '<span class="height-tick" style="left:100%">7′</span>' +
+      "</div>" +
+      '<ul class="tall-jokes">' +
+      content.tall.jokes
+        .map(function (joke) {
+          return "<li>" + safe(joke) + "</li>";
+        })
+        .join("") +
+      "</ul>" +
       "</article>" +
 
       // F1 start lights: hover to start the sequence
@@ -380,6 +445,7 @@ const Sections = (function () {
       "</article>" +
 
       "</div>" +
+      quoteHtml("beyondWork", "reveal-up") +
       "</div>";
   }
 
@@ -460,6 +526,7 @@ const Sections = (function () {
 
     document.getElementById("contact").innerHTML =
       '<div class="section-inner">' +
+      quoteHtml("contact", "contact-quote reveal-up") +
       sectionLabel(content.label) +
       '<h2 class="contact-title reveal-up">' + safe(content.title) + "</h2>" +
       '<p class="contact-text reveal-up">' + safe(content.text) + "</p>" +
@@ -474,6 +541,27 @@ const Sections = (function () {
       "</div>";
   }
 
+  // ---------- Hero extras: entrance quote, photo, and the dies of the 3D wafer ----------
+  function renderHeroExtras() {
+    const entranceQuote = SITE_CONTENT.quotes.entrance;
+    document.getElementById("entrance-quote").innerHTML =
+      "<blockquote>“" + safe(entranceQuote.text) + "”</blockquote>" +
+      "<figcaption>" + safe(entranceQuote.source) + "</figcaption>";
+
+    if (SITE_CONTENT.photo) {
+      document.getElementById("chip-photo-slot").innerHTML =
+        '<img class="chip-photo" src="' + safe(SITE_CONTENT.photo) + '" alt="Siddharth Pal">';
+    }
+
+    // The wafer is a 15 x 15 grid of dies; the round shape comes from CSS (border-radius).
+    let diesHtml = "";
+    for (let dieIndex = 0; dieIndex < 15 * 15; dieIndex++) {
+      diesHtml += '<span class="wafer-die"></span>';
+    }
+    document.getElementById("hero-wafer").innerHTML = diesHtml;
+  }
+
+  renderHeroExtras();
   renderHowIWork();
   renderExperience();
   renderProjects();

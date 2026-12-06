@@ -31,11 +31,14 @@
 
     <p class="entrance-hint">Best with headphones</p>
 
-    <button class="enter-button" id="enter-with-sound" data-hover-sound>
+    <button class="enter-button magnetic" id="enter-with-sound" data-hover-sound>
       <span class="enter-pulse" aria-hidden="true"></span>
       Enter
     </button>
     <button class="enter-quiet" id="enter-quietly">or enter without sound</button>
+
+    <!-- A line from Rockstar (text comes from SITE_CONTENT.quotes.entrance, filled by sections.js) -->
+    <figure class="entrance-quote" id="entrance-quote"></figure>
   </section>
 
   <!-- ===== 2. TOP BAR (always visible after entering) ===== -->
@@ -61,6 +64,12 @@
   <!-- Contact buttons floating on the right. js/sections.js fills this from content.js,
        and js/contact-dock.js flies them into the Contact section at the end of the page. -->
   <nav class="contact-dock" id="contact-dock" aria-label="Contact"></nav>
+
+  <!-- The "road": a thin line down the left edge with a tiny bike that rides along as you scroll. -->
+  <div class="page-road" id="page-road" aria-hidden="true">
+    <span class="road-fill" id="road-fill"></span>
+    <span class="road-bike" id="road-bike"></span>
+  </div>
 
   <!-- Keyboard shortcuts list: opens with the "?" key (js/easter-eggs.js). -->
   <aside class="shortcuts-panel" id="shortcuts-panel" aria-label="Keyboard shortcuts">
@@ -94,26 +103,51 @@
         <div class="chip-pins chip-pins-left" aria-hidden="true"></div>
         <div class="chip-pins chip-pins-right" aria-hidden="true"></div>
 
+        <!-- chip-body tilts towards the mouse; chip-flipper turns the card over (front / back). -->
         <div class="chip-body">
-          <div class="chip-top-row">
-            <span class="chip-notch" aria-hidden="true"></span>
-            <span class="chip-code">SP-2026 · REV A</span>
+          <div class="chip-flipper" id="chip-flipper">
+
+            <div class="chip-face chip-face-front">
+              <div class="chip-top-row">
+                <span class="chip-notch" aria-hidden="true"></span>
+                <span class="chip-code">SP-2026 · REV A</span>
+              </div>
+
+              <!-- Filled by sections.js when SITE_CONTENT.photo has a path -->
+              <div class="chip-photo-slot" id="chip-photo-slot"></div>
+
+              <p class="chip-title">Siddharth Pal</p>
+              <p class="chip-role">Associate Product Engineer<br>B.Tech CSE · CGPA 9.13</p>
+
+              <a class="resume-button magnetic" id="resume-button" href="resume/Siddharth_Pal_Resume.pdf" download>
+                Download Resume
+                <span class="resume-arrow" aria-hidden="true">↓</span>
+              </a>
+
+              <div class="chip-bottom-row">
+                <p class="chip-status">
+                  <span class="status-light" aria-hidden="true"></span>
+                  Open to Hyderabad &amp; Bangalore
+                </p>
+                <button class="chip-flip-button" id="chip-flip-to-back" data-hover-sound>Flip ↻</button>
+              </div>
+            </div>
+
+            <div class="chip-face chip-face-back">
+              <p class="chip-code">SP-2026 · BACKSIDE</p>
+              <img class="chip-qr" src="images/linkedin-qr.svg" alt="QR code for Siddharth's LinkedIn profile">
+              <p class="chip-back-text">Scan to connect on LinkedIn</p>
+              <button class="chip-flip-button" id="chip-flip-to-front" data-hover-sound>↺ Flip back</button>
+            </div>
+
           </div>
-
-          <p class="chip-title">Siddharth Pal</p>
-          <p class="chip-role">Associate Product Engineer<br>B.Tech CSE · CGPA 9.13</p>
-
-          <a class="resume-button" id="resume-button" href="resume/Siddharth_Pal_Resume.pdf" download>
-            Download Resume
-            <span class="resume-arrow" aria-hidden="true">↓</span>
-          </a>
-
-          <p class="chip-status">
-            <span class="status-light" aria-hidden="true"></span>
-            Open to Hyderabad &amp; Bangalore
-          </p>
         </div>
       </aside>
+      </div>
+
+      <!-- A 3D silicon wafer lying at the bottom of the hero. It tilts with the mouse (main.js). -->
+      <div class="hero-wafer-stage" aria-hidden="true">
+        <div class="hero-wafer" id="hero-wafer"></div>
       </div>
 
       <div class="scroll-hint reveal" aria-hidden="true">
@@ -123,7 +157,7 @@
     </section>
 
     <!-- A tiny round button in the bottom-right corner that gently starts the scroll. -->
-    <button class="scroll-nudge" id="scroll-nudge" aria-label="Scroll down">
+    <button class="scroll-nudge magnetic" id="scroll-nudge" aria-label="Scroll down">
       <span aria-hidden="true">↓</span>
     </button>
 

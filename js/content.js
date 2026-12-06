@@ -9,6 +9,28 @@
    ============================================================ */
 
 const SITE_CONTENT = {
+  // ---------- Photo at the top (hero card). Leave empty to hide it. ----------
+  // Put the image in /images and write its path here, e.g. "images/siddharth.jpg".
+  photo: "",
+
+  // ---------- Lines from films and music he loves, placed around the site ----------
+  quotes: {
+    entrance: {
+      text: "Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.",
+      source: "Rumi, as heard in Rockstar",
+    },
+    experience: { text: "Everything in its right place.", source: "Radiohead" },
+    skills: { text: "Let it happen.", source: "Tame Impala" },
+    projects: { text: "Here's to the ones who dream, foolish as they may seem.", source: "La La Land" },
+    howIWork: { text: "Do not go gentle into that good night.", source: "Interstellar" },
+    beyondWork: { text: "People love what other people are passionate about.", source: "La La Land" },
+    mountain: { text: "We used to look up at the sky and wonder at our place in the stars.", source: "Interstellar" },
+    music: { text: "We gon' be alright.", source: "Kendrick Lamar" },
+    contact: { text: "We'll find a way. We always have.", source: "Interstellar" },
+    // Shown in the browser console (DevTools) for curious engineers.
+    console: { text: "Which would be worse: to live as a monster, or to die as a good man?", source: "Shutter Island" },
+  },
+
   // ---------- "How I work": big statements that appear one by one ----------
   howIWork: {
     label: "How I work",
@@ -197,6 +219,15 @@ const SITE_CONTENT = {
         { name: "Human Nature", by: "Michael Jackson" },
         { name: "Saadda Haq", by: "Mohit Chauhan" },
       ],
+    },
+    tall: {
+      title: "Yes, I'm tall. 6′5″ tall.",
+      jokes: [
+        "No, I don't play basketball.",
+        "And please don't ask what the weather is like up here.",
+        "Upside: in a crowd, you'll always find me.",
+      ],
+      heightInInches: 77,
     },
     racing: {
       title: "Lights out.",
