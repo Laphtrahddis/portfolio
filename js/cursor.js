@@ -39,11 +39,14 @@
     ring.classList.remove("is-visible");
   });
 
-  // Grow the ring and play a soft tick over anything marked data-hover-sound.
-  document.querySelectorAll("[data-hover-sound], a, button").forEach(function (element) {
+  // Grow the ring over every link and button.
+  // Only elements marked data-hover-sound also play the soft tick.
+  document.querySelectorAll("a, button, [data-hover-sound]").forEach(function (element) {
     element.addEventListener("pointerenter", function () {
       ring.classList.add("is-hovering");
-      SiteSound.playHoverTick();
+      if (element.hasAttribute("data-hover-sound")) {
+        SiteSound.playHoverTick();
+      }
     });
     element.addEventListener("pointerleave", function () {
       ring.classList.remove("is-hovering");

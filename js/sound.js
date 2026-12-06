@@ -21,6 +21,8 @@ const SiteSound = (function () {
   // Notes of the chord, in hertz (D, A, D, F#, A: a warm, hopeful D major chord).
   const CHORD_NOTES = [73.42, 110.0, 146.83, 185.0, 220.0];
 
+  // Returns two outputs: "bass" (the low root note, kept in the centre so the hum
+  // never disappears) and "upper" (the higher notes, which move around your head).
   function createPad() {
     // A slow "breathing" filter makes the chord gently open and close.
     const padFilter = audioContext.createBiquadFilter();
@@ -36,6 +38,10 @@ const SiteSound = (function () {
     breathingDepth.connect(padFilter.frequency);
     breathing.start();
 
+    const bassFilter = audioContext.createBiquadFilter();
+    bassFilter.type = "lowpass";
+    bassFilter.frequency.value = 400;
+
     CHORD_NOTES.forEach(function (noteFrequency, noteIndex) {
       // Two slightly out-of-tune copies of each note make it sound wide and rich.
       [-4, 4].forEach(function (detuneCents) {
@@ -46,12 +52,12 @@ const SiteSound = (function () {
         oscillator.detune.value = detuneCents;
         noteVolume.gain.value = noteIndex === 0 ? 0.16 : 0.05;
         oscillator.connect(noteVolume);
-        noteVolume.connect(padFilter);
+        noteVolume.connect(noteIndex === 0 ? bassFilter : padFilter);
         oscillator.start();
       });
     });
 
-    return padFilter;
+    return { bass: bassFilter, upper: padFilter };
   }
 
   function createAir() {
@@ -73,7 +79,7 @@ const SiteSound = (function () {
     airFilter.Q.value = 0.4;
 
     const airVolume = audioContext.createGain();
-    airVolume.gain.value = 0.035;
+    airVolume.gain.value = 0.012; // very quiet, so it never sounds like static
 
     noiseSource.connect(airFilter);
     airFilter.connect(airVolume);
@@ -90,12 +96,15 @@ const SiteSound = (function () {
 
     surroundPanner = audioContext.createPanner();
     surroundPanner.panningModel = "HRTF";
-    surroundPanner.distanceModel = "inverse";
-    surroundPanner.refDistance = 1;
+    // rolloffFactor 0 = the sound never gets quieter as it moves, it only changes direction.
+    surroundPanner.distanceModel = "linear";
+    surroundPanner.rolloffFactor = 0;
     surroundPanner.positionZ.value = -1; // start just in front of the listener
     surroundPanner.connect(masterVolume);
 
-    createPad().connect(surroundPanner);
+    const pad = createPad();
+    pad.bass.connect(masterVolume);
+    pad.upper.connect(surroundPanner);
     createAir().connect(surroundPanner);
   }
 
@@ -129,8 +138,10 @@ const SiteSound = (function () {
       return;
     }
     const now = audioContext.currentTime;
-    surroundPanner.positionX.setTargetAtTime(horizontal * 3, now, 0.25);
-    surroundPanner.positionY.setTargetAtTime(-vertical * 1.5, now, 0.25);
+    // Kept in front of the listener (never fully to one side), so the hum
+    // stays rich even at the very edge of the screen.
+    surroundPanner.positionX.setTargetAtTime(horizontal * 1.4, now, 0.25);
+    surroundPanner.positionY.setTargetAtTime(-vertical * 0.6, now, 0.25);
   }
 
   // A tiny soft "tick" when the mouse moves onto a button or link.
@@ -144,7 +155,7 @@ const SiteSound = (function () {
     tick.type = "sine";
     tick.frequency.setValueAtTime(1400, now);
     tick.frequency.exponentialRampToValueAtTime(700, now + 0.06);
-    tickVolume.gain.setValueAtTime(0.05, now);
+    tickVolume.gain.setValueAtTime(0.025, now);
     tickVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
     tick.connect(tickVolume);
     tickVolume.connect(audioContext.destination);
@@ -168,7 +179,82 @@ const SiteSound = (function () {
     boom.stop(now + 1.7);
   }
 
+  // A soft "whoosh" of filtered noise, e.g. when the projects start sliding sideways.
+  function playWhoosh() {
+    if (!soundIsOn) {
+      return;
+    }
+    const now = audioContext.currentTime;
+    const length = audioContext.sampleRate * 0.9;
+    const noiseBuffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+    const samples = noiseBuffer.getChannelData(0);
+    for (let sampleIndex = 0; sampleIndex < length; sampleIndex++) {
+      samples[sampleIndex] = Math.random() * 2 - 1;
+    }
+    const noise = audioContext.createBufferSource();
+    noise.buffer = noiseBuffer;
+    const sweep = audioContext.createBiquadFilter();
+    sweep.type = "bandpass";
+    sweep.Q.value = 1.2;
+    sweep.frequency.setValueAtTime(300, now);
+    sweep.frequency.exponentialRampToValueAtTime(2400, now + 0.8);
+    const whooshVolume = audioContext.createGain();
+    whooshVolume.gain.setValueAtTime(0.0001, now);
+    whooshVolume.gain.exponentialRampToValueAtTime(0.12, now + 0.3);
+    whooshVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+    noise.connect(sweep);
+    sweep.connect(whooshVolume);
+    whooshVolume.connect(audioContext.destination);
+    noise.start(now);
+  }
+
+  // A motorbike engine revving: a buzzy wave whose pitch climbs and falls.
+  function playEngineRev() {
+    if (!soundIsOn) {
+      return;
+    }
+    const now = audioContext.currentTime;
+    const engine = audioContext.createOscillator();
+    const engineTone = audioContext.createBiquadFilter();
+    const engineVolume = audioContext.createGain();
+    engine.type = "sawtooth";
+    engine.frequency.setValueAtTime(45, now);
+    engine.frequency.exponentialRampToValueAtTime(190, now + 0.45);
+    engine.frequency.exponentialRampToValueAtTime(60, now + 1.3);
+    engineTone.type = "lowpass";
+    engineTone.frequency.value = 900;
+    engineVolume.gain.setValueAtTime(0.0001, now);
+    engineVolume.gain.exponentialRampToValueAtTime(0.16, now + 0.08);
+    engineVolume.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+    engine.connect(engineTone);
+    engineTone.connect(engineVolume);
+    engineVolume.connect(audioContext.destination);
+    engine.start(now);
+    engine.stop(now + 1.45);
+  }
+
+  // A short beep, used by the F1 start lights. Higher pitch for "lights out".
+  function playBeep(isFinalBeep) {
+    if (!soundIsOn) {
+      return;
+    }
+    const now = audioContext.currentTime;
+    const beep = audioContext.createOscillator();
+    const beepVolume = audioContext.createGain();
+    beep.type = "square";
+    beep.frequency.value = isFinalBeep ? 880 : 440;
+    beepVolume.gain.setValueAtTime(0.03, now);
+    beepVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+    beep.connect(beepVolume);
+    beepVolume.connect(audioContext.destination);
+    beep.start(now);
+    beep.stop(now + 0.2);
+  }
+
   return {
+    playWhoosh: playWhoosh,
+    playEngineRev: playEngineRev,
+    playBeep: playBeep,
     turnOn: turnOn,
     turnOff: turnOff,
     isOn: function () {

@@ -6,7 +6,9 @@
   <title>Siddharth Pal · Product Engineer</title>
   <meta name="description" content="Siddharth Pal: product engineer from India. Give me the resources, I'll learn anything.">
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/lenis.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sections.css">
 </head>
 <body class="is-locked">
 
@@ -44,6 +46,7 @@
       <a href="#how-i-work" data-hover-sound>How I work</a>
       <a href="#experience" data-hover-sound>Experience</a>
       <a href="#projects" data-hover-sound>Projects</a>
+      <a href="#skills" data-hover-sound>Skills</a>
       <a href="#me" data-hover-sound>Beyond work</a>
       <a href="#contact" data-hover-sound>Contact</a>
     </nav>
@@ -62,21 +65,40 @@
 
         <h2 class="hero-headline">
           <span class="reveal-line"><span>Give me the resources.</span></span>
-          <span class="reveal-line"><span>I'll learn <em>anything.</em></span></span>
+          <span class="reveal-line"><span>I'll learn <em>anything<span class="bounce-dot">.</span></em></span></span>
         </h2>
 
         <p class="hero-sub reveal">
           And I'll make working with me the easiest part of your day.
         </p>
 
-        <div class="hero-actions reveal">
-          <a class="resume-button" href="resume/Siddharth_Pal_Resume.pdf" download data-hover-sound>
+      </div>
+
+      <!-- The resume card on the right, designed like a computer chip with metal pins. -->
+      <aside class="chip-card reveal" id="chip-card">
+        <div class="chip-pins chip-pins-left" aria-hidden="true"></div>
+        <div class="chip-pins chip-pins-right" aria-hidden="true"></div>
+
+        <div class="chip-body">
+          <div class="chip-top-row">
+            <span class="chip-notch" aria-hidden="true"></span>
+            <span class="chip-code">SP-2026 · REV A</span>
+          </div>
+
+          <p class="chip-title">Siddharth Pal</p>
+          <p class="chip-role">Associate Product Engineer<br>B.Tech CSE · CGPA 9.13</p>
+
+          <a class="resume-button" id="resume-button" href="resume/Siddharth_Pal_Resume.pdf" download>
             Download Resume
             <span class="resume-arrow" aria-hidden="true">↓</span>
           </a>
-          <span class="hero-location">Open to Hyderabad &amp; Bangalore</span>
+
+          <p class="chip-status">
+            <span class="status-light" aria-hidden="true"></span>
+            Open to Hyderabad &amp; Bangalore
+          </p>
         </div>
-      </div>
+      </aside>
 
       <div class="scroll-hint reveal" aria-hidden="true">
         <span>Scroll</span>
@@ -84,16 +106,34 @@
       </div>
     </section>
 
-    <!-- Placeholder so the page can scroll. The real sections come in the next steps. -->
-    <section class="next-steps" id="how-i-work">
-      <p>More coming soon.</p>
-    </section>
+    <!-- A tiny round button in the bottom-right corner that gently starts the scroll. -->
+    <button class="scroll-nudge" id="scroll-nudge" aria-label="Scroll down">
+      <span aria-hidden="true">↓</span>
+    </button>
+
+    <!-- The sections below are empty shells. js/sections.js fills them
+         with the text from js/content.js. -->
+    <section class="section how-i-work" id="how-i-work"></section>
+    <section class="section experience" id="experience"></section>
+    <section class="section projects" id="projects"></section>
+    <section class="section skills" id="skills"></section>
+    <section class="section beyond-work" id="me"></section>
+    <section class="section video-message" id="video"></section>
+    <section class="section contact" id="contact"></section>
   </main>
 
+  <!-- Libraries (copied into the repo, so the site never depends on another server) -->
   <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+
+  <!-- Our own code. The order matters: content first, then what uses it. -->
+  <script src="js/content.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/wafer.js"></script>
+  <script src="js/sections.js"></script>
   <script src="js/cursor.js"></script>
+  <script src="js/scroll-animations.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

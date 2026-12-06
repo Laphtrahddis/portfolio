@@ -1,10 +1,10 @@
 /* ============================================================
    wafer.js: the background dots.
 
-   A silicon wafer is a round disc cut into many small square "dies"
-   (each die becomes one chip). Here every die is a 4 x 4 block of dots,
-   the blocks sit inside a big circle, and the dots move away from the
-   cursor, then spring back home when it leaves.
+   A silicon wafer is cut into many small square "dies" (each die becomes
+   one chip). Here every die is a 4 x 4 block of dots, the blocks cover
+   the whole screen, and the dots move away from the cursor, lifting up
+   with a small shadow, then spring back home when it leaves.
    ============================================================ */
 
 const Wafer = (function () {
@@ -26,6 +26,12 @@ const Wafer = (function () {
   let pointerY = -9999;
   let ripples = []; // expanding rings, e.g. when Enter is clicked
 
+  // Idle "inspection laser": when nobody moves the mouse for a few seconds,
+  // a soft red line sweeps across the wafer, like a machine scanning chips.
+  const IDLE_BEFORE_SCAN_MS = 3500;
+  let lastPointerMoveTime = performance.now();
+  let scanLineX = null; // null = no scan running
+
   function buildDots() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     screenWidth = window.innerWidth;
@@ -34,25 +40,11 @@ const Wafer = (function () {
     canvas.height = screenHeight * pixelRatio;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    // The wafer: a huge circle whose centre sits low on the right,
-    // so its curved edge sweeps across the bottom half of the hero.
-    const waferCentreX = screenWidth * 0.7;
-    const waferCentreY = screenHeight * 1.12;
-    const waferRadius = screenHeight * 0.7;
-
     const dieSize = DOTS_PER_DIE_SIDE * DOT_SPACING + GAP_BETWEEN_DIES;
     dots = [];
 
     for (let dieTop = 0; dieTop < screenHeight + dieSize; dieTop += dieSize) {
       for (let dieLeft = 0; dieLeft < screenWidth + dieSize; dieLeft += dieSize) {
-        // Only keep dies that are fully inside the wafer circle, like a real wafer.
-        const dieCentreX = dieLeft + dieSize / 2;
-        const dieCentreY = dieTop + dieSize / 2;
-        const distanceFromCentre = Math.hypot(dieCentreX - waferCentreX, dieCentreY - waferCentreY);
-        if (distanceFromCentre > waferRadius - dieSize) {
-          continue;
-        }
-
         for (let row = 0; row < DOTS_PER_DIE_SIDE; row++) {
           for (let column = 0; column < DOTS_PER_DIE_SIDE; column++) {
             const homeX = dieLeft + column * DOT_SPACING;
@@ -84,6 +76,19 @@ const Wafer = (function () {
     ripples = ripples.filter(function (ripple) {
       return ripple.radius < Math.max(screenWidth, screenHeight) * 1.6;
     });
+
+    // Start a new scan after some idle time; move it a little every frame.
+    const isIdle = performance.now() - lastPointerMoveTime > IDLE_BEFORE_SCAN_MS;
+    if (scanLineX === null && isIdle) {
+      scanLineX = -120;
+    }
+    if (scanLineX !== null) {
+      scanLineX += 6;
+      if (scanLineX > screenWidth + 120) {
+        scanLineX = null;
+        lastPointerMoveTime = performance.now(); // wait again before the next sweep
+      }
+    }
 
     for (let dotIndex = 0; dotIndex < dots.length; dotIndex++) {
       const dot = dots[dotIndex];
@@ -117,16 +122,30 @@ const Wafer = (function () {
         }
       });
 
+      // 3. The idle scan line warms up the dots it passes over.
+      if (scanLineX !== null) {
+        const distanceFromScan = Math.abs(dot.homeX - scanLineX);
+        if (distanceFromScan < 70) {
+          targetHeat = Math.max(targetHeat, (1 - distanceFromScan / 70) * 0.55);
+        }
+      }
+
       // Move a small step towards the target every frame: this makes it feel springy.
       dot.x += (targetX - dot.x) * SPRING * 1.6;
       dot.y += (targetY - dot.y) * SPRING * 1.6;
       dot.heat += (targetHeat - dot.heat) * 0.12;
 
-      // Mix grey (#bdb8af) into XPulse red (#d71920) depending on heat.
-      const red = Math.round(189 + (215 - 189) * dot.heat);
-      const green = Math.round(184 + (25 - 184) * dot.heat);
-      const blue = Math.round(175 + (32 - 175) * dot.heat);
-      const size = 1.6 + dot.heat * 1.6;
+      // Mix grey (#a8a399) into XPulse red (#d71920) depending on heat.
+      const red = Math.round(168 + (215 - 168) * dot.heat);
+      const green = Math.round(163 + (25 - 163) * dot.heat);
+      const blue = Math.round(153 + (32 - 153) * dot.heat);
+      const size = 1.9 + dot.heat * 1.8;
+
+      // Every dot has a faint shadow. When a dot is pushed it "lifts",
+      // so its shadow falls further away, which gives a 3D feel.
+      const lift = 0.8 + dot.heat * 3;
+      context.fillStyle = "rgba(60, 50, 40, " + (0.12 + dot.heat * 0.18) + ")";
+      context.fillRect(dot.x - size / 2 + lift, dot.y - size / 2 + lift, size, size);
 
       context.fillStyle = "rgb(" + red + "," + green + "," + blue + ")";
       context.fillRect(dot.x - size / 2, dot.y - size / 2, size, size);
@@ -138,6 +157,7 @@ const Wafer = (function () {
   function rememberPointer(event) {
     pointerX = event.clientX;
     pointerY = event.clientY;
+    lastPointerMoveTime = performance.now();
   }
 
   window.addEventListener("pointermove", rememberPointer);

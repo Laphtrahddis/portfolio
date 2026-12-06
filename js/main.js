@@ -61,11 +61,20 @@
         ease: "expo.out",
         stagger: 0.12,
       }, "-=0.3")
-      .to([".hero-sub", ".hero-actions", ".scroll-hint"], {
+      .to([".hero-sub", ".scroll-hint"], {
         opacity: 1,
         duration: 0.8,
         stagger: 0.12,
-      }, "-=0.7");
+      }, "-=0.7")
+      .fromTo(".chip-card", { opacity: 0, x: 60 }, {
+        opacity: 1,
+        x: 0,
+        duration: 1.2,
+        ease: "expo.out",
+      }, "-=0.9")
+      .add(function () {
+        scrollNudgeButton.classList.add("is-ready");
+      });
   }
 
   function leaveEntrance(withSound, clickEvent) {
@@ -87,6 +96,7 @@
       onComplete: function () {
         entrance.remove();
         document.body.classList.remove("is-locked");
+        SmoothScroll.start();
       },
     });
     gsap.delayedCall(0.6, showHero);
@@ -97,6 +107,100 @@
   });
   enterQuietlyButton.addEventListener("click", function (event) {
     leaveEntrance(false, event);
+  });
+
+  // ---------- The chip card tilts in 3D towards the mouse ----------
+  const chipBody = document.querySelector(".chip-body");
+  const chipCard = document.getElementById("chip-card");
+  chipCard.addEventListener("pointermove", function (event) {
+    const box = chipCard.getBoundingClientRect();
+    // -0.5 at the left / top edge of the card, 0.5 at the right / bottom edge.
+    const across = (event.clientX - box.left) / box.width - 0.5;
+    const down = (event.clientY - box.top) / box.height - 0.5;
+    chipBody.style.transform = "rotateY(" + across * 10 + "deg) rotateX(" + -down * 10 + "deg)";
+  });
+  chipCard.addEventListener("pointerleave", function () {
+    chipBody.style.transform = "";
+  });
+
+  // ---------- Gentle scroll nudge ----------
+  // Scrolls down most of one screen, smoothly, so visitors see that the page continues.
+  const scrollNudgeButton = document.getElementById("scroll-nudge");
+
+  function nudgeScroll() {
+    SmoothScroll.scrollBy(window.innerHeight * 0.85);
+  }
+
+  scrollNudgeButton.addEventListener("click", nudgeScroll);
+
+  // After the resume download starts, wait a moment, then nudge the page too.
+  document.getElementById("resume-button").addEventListener("click", function () {
+    setTimeout(nudgeScroll, 900);
+  });
+
+  // Hide the little button once the visitor reaches the bottom of the page,
+  // and give the top bar its frosted background once the page has scrolled.
+  const topBar = document.querySelector(".top-bar");
+  window.addEventListener("scroll", function () {
+    topBar.classList.toggle("is-scrolled", window.scrollY > 40);
+    const nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 80;
+    scrollNudgeButton.classList.toggle("is-ready", !nearBottom);
+  });
+
+  // ---------- Bike card: click to rev the engine ----------
+  const bikeCard = document.getElementById("bike-card");
+  const tachNeedle = document.getElementById("tach-needle");
+  bikeCard.addEventListener("click", function () {
+    SiteSound.playEngineRev();
+    bikeCard.classList.remove("is-shaking");
+    void bikeCard.offsetWidth; // restarts the shake animation if clicked again quickly
+    bikeCard.classList.add("is-shaking");
+    gsap.timeline()
+      .to(tachNeedle, { rotation: 95, svgOrigin: "60 64", duration: 0.45, ease: "power2.out" })
+      .to(tachNeedle, { rotation: -120, svgOrigin: "60 64", duration: 0.9, ease: "power2.inOut" });
+  });
+  gsap.set(tachNeedle, { rotation: -120, svgOrigin: "60 64" });
+
+  // ---------- F1 start lights: hover the card, five lights, then lights out ----------
+  const racingCard = document.getElementById("racing-card");
+  const startLights = racingCard.querySelectorAll(".start-lights span");
+  let lightsAreRunning = false;
+  racingCard.addEventListener("pointerenter", function () {
+    if (lightsAreRunning) {
+      return;
+    }
+    lightsAreRunning = true;
+    startLights.forEach(function (light, index) {
+      setTimeout(function () {
+        light.classList.add("is-on");
+        SiteSound.playBeep(false);
+      }, 350 + index * 550);
+    });
+    setTimeout(function () {
+      startLights.forEach(function (light) {
+        light.classList.remove("is-on");
+      });
+      SiteSound.playBeep(true);
+      lightsAreRunning = false;
+    }, 350 + startLights.length * 550 + 700);
+  });
+
+  // ---------- Copy email (text highlighting is switched off, so this replaces it) ----------
+  const copyEmailButton = document.getElementById("copy-email");
+  const copyEmailAction = document.getElementById("copy-email-action");
+  copyEmailButton.addEventListener("click", function () {
+    const email = copyEmailButton.dataset.email;
+    navigator.clipboard
+      .writeText(email)
+      .then(function () {
+        copyEmailAction.textContent = "Copied ✓";
+      })
+      .catch(function () {
+        copyEmailAction.textContent = "Copy failed";
+      });
+    setTimeout(function () {
+      copyEmailAction.textContent = "Copy email";
+    }, 2200);
   });
 
   // ---------- Sound on / off button in the top bar ----------

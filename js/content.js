@@ -1,0 +1,217 @@
+/* ============================================================
+   content.js: EVERY piece of text on the site (below the hero) lives here.
+
+   To change wording, add a project, a skill or a hobby, edit this file only.
+   sections.js reads this object and builds the HTML from it, so you never
+   have to touch the layout code just to change content.
+
+   Honesty rule: only write claims Siddharth can explain for 2 minutes.
+   ============================================================ */
+
+const SITE_CONTENT = {
+  // ---------- "How I work": big statements that appear one by one ----------
+  howIWork: {
+    label: "How I work",
+    statements: [
+      {
+        headline: "I learn whatever the job needs.",
+        detail:
+          "New stack, new domain, new tool: I go deep until I can explain it to someone else. That's how a Python backend engineer ended up writing Java fixes, MongoDB migrations and AI tools.",
+      },
+      {
+        headline: "I write everything down.",
+        detail:
+          "Old school. Every requirement, decision and fix goes into notes, so nothing gets lost and nobody has to explain things twice.",
+      },
+      {
+        headline: "I think through every scenario before I reply.",
+        detail:
+          "Edge cases first, answer second. You get one complete reply instead of five follow-ups.",
+      },
+      {
+        headline: "I use AI to make work smooth.",
+        detail:
+          "AI-assisted workflows for scripting, debugging and documentation, always with backups and checks before anything touches production.",
+      },
+    ],
+  },
+
+  // ---------- Experience ----------
+  experience: {
+    label: "Experience",
+    company: "Inovaare Cloud Solutions",
+    place: "Bhubaneswar, India",
+    summary:
+      "A healthcare compliance (GRC) platform used by US health plans. I work on the implementation team, building and customising modules for each client with Python (FastAPI), MongoDB, Java, JavaScript and Angular.",
+    roles: [
+      { title: "Associate Product Engineer", dates: "Jul 2026 – now" },
+      { title: "Trainee Product Engineer", dates: "Jul 2025 – Jul 2026" },
+    ],
+    ownershipTitle: "I own features end to end.",
+    ownershipSteps: [
+      "Client meeting",
+      "Requirements",
+      "Design",
+      "Build",
+      "Test",
+      "Deploy",
+      "Demo to client",
+    ],
+    bigNumber: {
+      from: 40,
+      to: 2,
+      unit: "s",
+      caption:
+        "Policy open time, down from ~20–40 seconds to ~1–2 seconds. Other teams couldn't trace the production slowdown; I found MongoDB documents bloated with obsolete fields and removed them with a backed-up migration.",
+    },
+    wins: [
+      {
+        title: "Turned stalled demos into a go-live",
+        text:
+          "A US health-plan client had seen months of demos without accepting the module. I became the main voice on the calls, gathered requirements, built and demoed the changes, and the client gave production approval.",
+      },
+      {
+        title: "Built the backbone of a module",
+        text:
+          "Wrote the FastAPI microservice for the entire Policies & Procedures module, live at 3 US health plans. Another engineer and I handle it for every client.",
+      },
+      {
+        title: "Found a bug from 2019",
+        text:
+          "12-month metric history had been broken since the code was written. Senior engineers couldn't find it. I read the legacy Java logs, reproduced it, and traced it to name-based matching that broke when a metric was renamed.",
+      },
+      {
+        title: "385 documents, migrated in minutes",
+        text:
+          "Scripted a PDF-to-DOCX conversion for every policy file of a client, updated the MongoDB references, and verified it with before and after counts.",
+      },
+    ],
+  },
+
+  // ---------- Projects (horizontal scroll on laptops) ----------
+  projects: {
+    label: "Projects",
+    intro: "Things I built to learn.",
+    hint: "Keep scrolling: they slide sideways →",
+    items: [
+      {
+        name: "fab-ops-mcp",
+        tagline: "AI tools for a chip fab's maintenance team",
+        text:
+          "An MCP server that lets Claude answer an engineer's questions about fab equipment: alarms per tool, the noisiest tools this week, and fixes from the equipment manuals. Manual answers use RAG with page citations, so the AI can't make things up.",
+        stack: ["Python", "MCP", "PostgreSQL", "pgvector", "Docker"],
+        link: "https://github.com/Laphtrahddis/fab-ops-mcp",
+        picture: "wafer",
+      },
+      {
+        name: "cashapp",
+        tagline: "Matching payments to invoices, automatically",
+        text:
+          "A Spring Boot REST API for cash application: it matches customer payments to open invoices by reference, exact amount, then oldest first, and handles partial payments and overpayments. Covered by 14 JUnit and Mockito tests.",
+        stack: ["Java 17", "Spring Boot", "JPA", "PostgreSQL", "Docker"],
+        link: "https://github.com/Laphtrahddis/cashapp",
+        picture: "coins",
+      },
+      {
+        name: "LeetCode",
+        tagline: "96 problems, sorted by topic",
+        text:
+          "Arrays, two pointers, hashing, strings and SQL, solved in Python 3 and kept public with a topic index. Practising a little, regularly.",
+        stack: ["Python 3", "SQL", "DSA"],
+        link: "https://github.com/Laphtrahddis/leetcode",
+        picture: "brackets",
+      },
+    ],
+    moreLink: "https://github.com/Laphtrahddis",
+  },
+
+  // ---------- Skills (shown as blocks on a chip die) ----------
+  skills: {
+    label: "Skills",
+    title: "What's on the chip.",
+    groups: [
+      { name: "Languages", items: ["Python", "Java", "JavaScript", "SQL"] },
+      { name: "Backend", items: ["FastAPI", "Spring Boot", "REST APIs", "Microservices"] },
+      { name: "Data", items: ["MongoDB", "PostgreSQL", "pgvector"] },
+      { name: "AI", items: ["MCP servers", "RAG", "Embeddings", "AI workflows"] },
+      { name: "Tools", items: ["Git", "SVN", "Docker", "Linux", "Angular"] },
+    ],
+  },
+
+  // ---------- Beyond work: personality ----------
+  beyondWork: {
+    label: "Beyond work",
+    title: "Beyond the code.",
+    intro:
+      "Friends call me reliable, helpful and very emotional. I care a lot about my people, movies hit me hard, and I take my work personally.",
+    bike: {
+      title: "Hero XPulse. Red, obviously.",
+      text: "The red on this whole site is my bike. Click the card.",
+    },
+    mountain: {
+      title: "I've never climbed a mountain. Yet.",
+      text:
+        "It's my dream. And when I do, I want to film it: my first movie, an inspirational one, about getting to the top.",
+    },
+    movies: {
+      title: "Films that hit hard",
+      favourites: ["Rockstar", "La La Land", "Interstellar", "Shutter Island"],
+      director: "Favourite director: Imtiaz Ali",
+      note: "I used to document my life on video, edited in HitFilm Express.",
+    },
+    pcBuild: {
+      title: "The PC that never came home",
+      parts: [
+        "AMD AM4 processor",
+        "AMD Radeon RX 570 GPU",
+        "AM4 motherboard",
+        "550 W 80+ Bronze PSU",
+        "A really nice case",
+      ],
+      story: "I bought every part. Then COVID happened, and I had to buy a laptop instead.",
+      stamp: "Never delivered",
+    },
+    watchlist: {
+      title: "My YouTube",
+      channels: [
+        "Linus Tech Tips",
+        "MKBHD",
+        "Mark Rober",
+        "Veritasium",
+        "Casey Neistat",
+        "Corridor Crew",
+        "Dave2D",
+        "Mrwhosetheboss",
+        "Unbox Therapy",
+        "JerryRigEverything",
+        "PowerDrift",
+        "Autocar India",
+      ],
+    },
+    racing: {
+      title: "Lights out.",
+      text:
+        "Big F1 fan. And as a kid: GTA, Minecraft, CS, Valorant, Fortnite, Rocket League.",
+    },
+  },
+
+  // ---------- Video message (hidden until videoId is filled in) ----------
+  video: {
+    label: "A message from me",
+    // Paste the ID of the unlisted YouTube video here, e.g. "dQw4w9WgXcQ".
+    // While it is empty, the whole section stays hidden.
+    youtubeVideoId: "",
+  },
+
+  // ---------- Contact ----------
+  contact: {
+    label: "Contact",
+    title: "Let's build something.",
+    text: "Someone who cares about your work as much as you do. That's what you get.",
+    email: "sidd260504@gmail.com",
+    links: [
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/siddharth-pal-sp/" },
+      { name: "GitHub", url: "https://github.com/Laphtrahddis" },
+    ],
+  },
+};

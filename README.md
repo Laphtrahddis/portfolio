@@ -1,12 +1,8 @@
-# Siddharth Pal: portfolio website
+# Siddharth Pal: portfolio
 
-Static site (plain HTML, CSS, JavaScript + GSAP). No build step: open `index.html` through any static server.
+Live: https://laphtrahddis.github.io/portfolio/
 
-- `index.html`: the page structure.
-- `css/style.css`: all styles (light theme, XPulse red accent).
-- `js/sound.js`: background surround sound, generated live with the Web Audio API.
-- `js/wafer.js`: the silicon-wafer dot background that reacts to the cursor.
-- `js/cursor.js`: the custom cursor.
-- `js/main.js`: entrance and hero animations, Enter buttons, sound toggle.
+A hand-built static site (HTML, CSS, JavaScript, GSAP, Lenis) with a silicon-wafer theme,
+cursor-reactive dots and surround sound generated live in the browser.
 
-Run locally: `python -m http.server 8000`, then open http://localhost:8000
+See [CLAUDE.md](CLAUDE.md) for how the code is organised and how to change it.
