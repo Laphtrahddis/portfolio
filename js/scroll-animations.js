@@ -351,8 +351,10 @@ const SmoothScroll = (function () {
     if (hasRewound) {
       return;
     }
+    // Only move the real page here. Asking Lenis to scroll as well used its old idea
+    // of the page height, which could pull the page back up by a screen or so.
+    lenis.resize();
     window.scrollTo(0, document.documentElement.scrollHeight);
-    lenis.scrollTo(document.documentElement.scrollHeight, { immediate: true, force: true });
     ScrollTrigger.update();
   }
   jumpToBottom();
@@ -365,6 +367,14 @@ const SmoothScroll = (function () {
   window.addEventListener("resize", jumpToBottom);
   // ScrollTrigger re-measures the page (and adds pin space) on its own schedule.
   ScrollTrigger.addEventListener("refresh", jumpToBottom);
+  // Belt and braces: keep re-parking twice a second until the visitor enters.
+  const parkingTimer = setInterval(function () {
+    if (hasRewound) {
+      clearInterval(parkingTimer);
+      return;
+    }
+    jumpToBottom();
+  }, 500);
 
   const REWIND_SECONDS = 2.4;
 
@@ -376,6 +386,7 @@ const SmoothScroll = (function () {
     // Returns how long the trip takes (0 if the page is already at the top).
     rewindToTop: function () {
       hasRewound = true;
+      lenis.resize();
       lenis.start();
       if (window.scrollY < 50) {
         return 0;
