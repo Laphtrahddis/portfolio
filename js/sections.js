@@ -270,6 +270,24 @@ const Sections = (function () {
       })
       .join("");
 
+    const music = content.music;
+    const topArtistsHtml = music.topArtists
+      .map(function (artist) {
+        return "<li>" + safe(artist) + "</li>";
+      })
+      .join("");
+    const topSongsHtml = music.topSongs
+      .map(function (song) {
+        return "<li><span class=\"song-name\">" + safe(song.name) + "</span>" +
+          "<span class=\"song-by\">" + safe(song.by) + "</span></li>";
+      })
+      .join("");
+    // 24 thin bars for the equaliser; their heights are animated in CSS.
+    let equaliserBars = "";
+    for (let barIndex = 0; barIndex < 24; barIndex++) {
+      equaliserBars += '<span style="--bar-delay:' + (-(barIndex * 0.37) % 1.3).toFixed(2) + 's"></span>';
+    }
+
     const channelsHtml = content.watchlist.channels
       .map(function (channel) {
         return '<li class="channel-chip">' + safe(channel) + "</li>";
@@ -328,6 +346,28 @@ const Sections = (function () {
       '<article class="bento-card watchlist-card reveal-up">' +
       '<h3 class="bento-title"><span class="play-icon" aria-hidden="true"></span>' + safe(content.watchlist.title) + "</h3>" +
       '<ul class="channel-chips">' + channelsHtml + "</ul>" +
+      "</article>" +
+
+      // Music: Spotify Wrapped stats
+      '<article class="bento-card music-card reveal-up">' +
+      '<div class="music-headline">' +
+      '<div>' +
+      '<h3 class="bento-title">' + safe(music.title) + "</h3>" +
+      '<p class="bento-text">' + safe(music.subtitle) + "</p>" +
+      "</div>" +
+      '<div class="equaliser" aria-hidden="true">' + equaliserBars + "</div>" +
+      "</div>" +
+      '<div class="music-grid">' +
+      '<div class="music-stat">' +
+      '<p class="music-minutes" data-count-to="' + music.minutes + '">0</p>' +
+      '<p class="music-label">minutes listened · that\'s about ' + Math.round(music.minutes / 60 / 24) + " days</p>" +
+      '<p class="music-label">Top genre: <strong>' + safe(music.topGenre) + "</strong></p>" +
+      '<p class="music-label">Top album: <strong>' + safe(music.topAlbum.name) + "</strong> (" +
+      safe(music.topAlbum.by) + "), " + music.topAlbum.minutes.toLocaleString("en-IN") + " minutes</p>" +
+      "</div>" +
+      '<div><p class="music-list-title">Top artists</p><ol class="music-list">' + topArtistsHtml + "</ol></div>" +
+      '<div><p class="music-list-title">Top songs</p><ol class="music-list music-songs">' + topSongsHtml + "</ol></div>" +
+      "</div>" +
       "</article>" +
 
       // F1 start lights: hover to start the sequence
@@ -427,7 +467,8 @@ const Sections = (function () {
       '<div class="contact-dock-slot" id="contact-dock-slot"></div>' +
       '<footer class="site-footer">' +
       '<span class="footer-copyright">© ' + currentYear + " Siddharth Pal</span>" +
-      "<span>Hand-built with HTML, CSS &amp; JavaScript. The music is generated live in your browser.</span>" +
+      '<span class="india-clock" id="india-clock"></span>' +
+      '<span class="footer-shortcut-hint">Press <kbd>?</kbd> for shortcuts</span>' +
       '<span class="footer-made-in">Made in ' + INDIAN_FLAG + "</span>" +
       "</footer>" +
       "</div>";

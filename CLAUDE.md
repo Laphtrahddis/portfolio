@@ -17,6 +17,7 @@ so the site never depends on another server.
 | `js/sound.js` | Audio engine: ambient pad, sound effects, 3D "surround" via an HRTF panner that follows the cursor. No audio files. |
 | `js/music.js` | Generated music that builds as you scroll (piano → drums → bass → snare). Each `<section>` sets its level with `data-music-level` in `index.html`. |
 | `js/contact-dock.js` | Floating contact buttons on the right; they fly (GSAP Flip) into the Contact section at the end of the page. Buttons are defined in `SITE_CONTENT.contact.buttons`. |
+| `js/easter-eggs.js` | Hidden details: DevTools console message, tab title on leave/return, live India clock (footer), keyboard shortcuts (M, R, ?), type "xpulse" for a bike ride, time-of-day greeting. |
 | `js/wafer.js` | Background canvas: silicon-wafer dots that react to the cursor, ripples, idle laser scan. |
 | `js/cursor.js` | Custom cursor (mouse devices only) and hover ticks. |
 | `css/style.css` | Base styles, colours, entrance, top bar, hero, chip resume card. |

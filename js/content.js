@@ -182,6 +182,22 @@ const SITE_CONTENT = {
         "Autocar India",
       ],
     },
+    // From his Spotify Wrapped 2026.
+    music: {
+      title: "On repeat",
+      subtitle: "My 2026 on Spotify",
+      minutes: 57086,
+      topGenre: "Pop Rap",
+      topAlbum: { name: "Rockstar", by: "A.R. Rahman, Irshad Kamil", minutes: 1972 },
+      topArtists: ["Radiohead", "Kanye West", "Kendrick Lamar", "RAYE", "Tame Impala"],
+      topSongs: [
+        { name: "Who Knows", by: "Daniel Caesar" },
+        { name: "Tum Ho", by: "Mohit Chauhan" },
+        { name: "Intro: Girl Under the Grey Cloud", by: "RAYE" },
+        { name: "Human Nature", by: "Michael Jackson" },
+        { name: "Saadda Haq", by: "Mohit Chauhan" },
+      ],
+    },
     racing: {
       title: "Lights out.",
       text:

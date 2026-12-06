@@ -193,6 +193,27 @@ const SmoothScroll = (function () {
     });
   }
 
+  // The music minutes count up from 0 when the card comes into view.
+  const minutesCounter = document.querySelector(".music-minutes");
+  if (minutesCounter) {
+    const minutesState = { value: 0 };
+    ScrollTrigger.create({
+      trigger: minutesCounter,
+      start: "top 85%",
+      once: true,
+      onEnter: function () {
+        gsap.to(minutesState, {
+          value: Number(minutesCounter.dataset.countTo),
+          duration: 2.4,
+          ease: "power2.out",
+          onUpdate: function () {
+            minutesCounter.textContent = Math.round(minutesState.value).toLocaleString("en-IN");
+          },
+        });
+      },
+    });
+  }
+
   // ---------- 6. Projects: sideways scroll on laptops ----------
   const sizeRules = gsap.matchMedia();
   sizeRules.add("(min-width: 761px)", function () {

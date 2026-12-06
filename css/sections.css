@@ -606,6 +606,7 @@
 
 .bento {
   display: grid;
+  grid-auto-flow: dense; /* lets smaller cards fill gaps left by wide ones */
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
   margin-top: 56px;
@@ -821,6 +822,115 @@
   font-weight: 500;
 }
 
+/* Music (Spotify Wrapped) */
+.music-card {
+  grid-column: span 6;
+}
+
+.music-headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.equaliser {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 46px;
+}
+
+.equaliser span {
+  width: 5px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--xpulse-red);
+  opacity: 0.85;
+  animation: equaliser-bar 1.3s ease-in-out var(--bar-delay) infinite alternate;
+  animation-play-state: paused;
+}
+
+/* The bars only dance while the site's sound is on (main.js sets this class on <body>). */
+body.sound-is-on .equaliser span {
+  animation-play-state: running;
+}
+
+@keyframes equaliser-bar {
+  0% { height: 6px; }
+  50% { height: 38px; }
+  100% { height: 14px; }
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px;
+  margin-top: 26px;
+}
+
+.music-minutes {
+  font-size: clamp(56px, 6vw, 92px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--xpulse-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-label {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.music-label strong {
+  color: var(--ink);
+}
+
+.music-list-title {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.music-list {
+  list-style: none;
+  counter-reset: music-rank;
+}
+
+.music-list li {
+  counter-increment: music-rank;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.music-list li::before {
+  content: counter(music-rank);
+  min-width: 16px;
+  color: var(--xpulse-red);
+  font-weight: 700;
+}
+
+.music-songs li {
+  flex-wrap: wrap;
+}
+
+.song-by {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
 /* F1 start lights */
 .start-lights {
   display: flex;
@@ -1008,6 +1118,112 @@
   color: var(--ink-soft);
 }
 
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  background: #fcfbf8;
+  font: 600 12px "Inter Tight", sans-serif;
+  text-align: center;
+  color: var(--ink);
+}
+
+.india-clock::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #23a55a;
+}
+
+/* ---------- Keyboard shortcuts panel ---------- */
+.shortcuts-panel {
+  position: fixed;
+  left: var(--page-padding);
+  bottom: 30px;
+  z-index: 300;
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #fcfbf8;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 48px -24px rgba(40, 30, 20, 0.45);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.shortcuts-panel.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.shortcuts-title {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.shortcuts-panel kbd {
+  margin-right: 8px;
+}
+
+.shortcuts-hint {
+  font-size: 13px;
+  color: var(--xpulse-red);
+}
+
+/* ---------- The "xpulse" bike that rides across the screen ---------- */
+.xpulse-ride {
+  position: fixed;
+  left: 0;
+  bottom: 18px;
+  z-index: 400;
+  width: 140px;
+  pointer-events: none;
+  transform-origin: 20% 90%;
+  /* a soft paper-coloured glow so the bike stays visible over black text */
+  filter: drop-shadow(0 0 4px #f4f2ee) drop-shadow(0 0 2px #f4f2ee);
+}
+
+.xpulse-ride svg {
+  display: block;
+  width: 100%;
+}
+
+.bike-wheel {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.bike-frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bike-tank {
+  fill: var(--xpulse-red);
+}
+
+.bike-rider-head {
+  fill: var(--ink);
+}
+
 .footer-made-in {
   display: inline-flex;
   align-items: center;
@@ -1115,5 +1331,13 @@
 
   .bike-card,
   .racing-card { grid-column: span 6; }
+
+  .footer-shortcut-hint {
+    display: none;
+  }
+
+  .music-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
 }

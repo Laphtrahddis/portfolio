@@ -187,6 +187,7 @@
   // ---------- Sound on / off button in the top bar ----------
   function updateSoundToggle() {
     const isOn = SiteSound.isOn();
+    document.body.classList.toggle("sound-is-on", isOn);
     soundToggle.classList.toggle("is-on", isOn);
     soundLabel.textContent = isOn ? "Sound on" : "Sound off";
   }
