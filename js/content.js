@@ -57,30 +57,25 @@ const SITE_CONTENT = {
       "Deploy",
       "Demo to client",
     ],
-    bigNumber: {
-      from: 40,
-      to: 2,
-      unit: "s",
-      caption:
-        "Policy open time, down from ~20–40 seconds to ~1–2 seconds. Other teams couldn't trace the production slowdown; I found MongoDB documents bloated with obsolete fields and removed them with a backed-up migration.",
-    },
-    wins: [
+    // The three highlights, shown in this order. The middle one is the big counter.
+    highlights: [
       {
+        type: "story",
         title: "Turned stalled demos into a go-live",
         text:
           "A US health-plan client had seen months of demos without accepting the module. I became the main voice on the calls, gathered requirements, built and demoed the changes, and the client gave production approval.",
       },
       {
-        title: "Built the backbone of a module",
+        type: "counter",
+        title: "Policy open time",
+        from: 40,
+        to: 2,
+        unit: "s",
         text:
-          "Wrote the FastAPI microservice for the entire Policies & Procedures module, live at 3 US health plans. Another engineer and I handle it for every client.",
+          "Down from ~20–40 seconds to ~1–2 seconds. Other teams couldn't trace the production slowdown; I found MongoDB documents bloated with obsolete fields and removed them with a backed-up migration.",
       },
       {
-        title: "Found a bug from 2019",
-        text:
-          "12-month metric history had been broken since the code was written. Senior engineers couldn't find it. I read the legacy Java logs, reproduced it, and traced it to name-based matching that broke when a metric was renamed.",
-      },
-      {
+        type: "story",
         title: "385 documents, migrated in minutes",
         text:
           "Scripted a PDF-to-DOCX conversion for every policy file of a client, updated the MongoDB references, and verified it with before and after counts.",
@@ -169,7 +164,6 @@ const SITE_CONTENT = {
         "A really nice case",
       ],
       story: "I bought every part. Then COVID happened, and I had to buy a laptop instead.",
-      stamp: "Never delivered",
     },
     watchlist: {
       title: "My YouTube",
@@ -208,10 +202,13 @@ const SITE_CONTENT = {
     label: "Contact",
     title: "Let's build something.",
     text: "Someone who cares about your work as much as you do. That's what you get.",
-    email: "sidd260504@gmail.com",
-    links: [
-      { name: "LinkedIn", url: "https://www.linkedin.com/in/siddharth-pal-sp/" },
-      { name: "GitHub", url: "https://github.com/Laphtrahddis" },
+    // The floating contact buttons. action: "copy" copies the value,
+    // "link" opens it in a new tab, "download" downloads the file.
+    buttons: [
+      { icon: "email", label: "Copy email", action: "copy", value: "sidd260504@gmail.com" },
+      { icon: "linkedin", label: "LinkedIn", action: "link", value: "https://www.linkedin.com/in/siddharth-pal-sp/" },
+      { icon: "github", label: "GitHub", action: "link", value: "https://github.com/Laphtrahddis" },
+      { icon: "resume", label: "Resume", action: "download", value: "resume/Siddharth_Pal_Resume.pdf" },
     ],
   },
 };

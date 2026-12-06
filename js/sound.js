@@ -5,6 +5,7 @@
    with the Web Audio API (built into every modern browser):
      - a few soft sine-wave notes make a calm chord (the "pad"),
      - quiet filtered noise adds "air", like wind in the mountains,
+     - music.js adds piano, drums and bass on top as you scroll,
      - everything passes through a 3D "panner" that uses HRTF
        (the same maths headphones use for surround sound),
        so the sound moves around your head as the mouse moves.
@@ -15,6 +16,8 @@ const SiteSound = (function () {
   let masterVolume = null;   // one volume knob for everything
   let surroundPanner = null; // places the sound in 3D space around the listener
   let soundIsOn = false;
+  let musicBus = null;        // music.js plays the centred instruments (drums, bass) into this
+  let spatialMusicBus = null; // ...and the instruments that move around your head (piano) into this
 
   const FULL_VOLUME = 0.55;
 
@@ -101,6 +104,11 @@ const SiteSound = (function () {
     surroundPanner.rolloffFactor = 0;
     surroundPanner.positionZ.value = -1; // start just in front of the listener
     surroundPanner.connect(masterVolume);
+
+    musicBus = audioContext.createGain();
+    musicBus.connect(masterVolume);
+    spatialMusicBus = audioContext.createGain();
+    spatialMusicBus.connect(surroundPanner);
 
     const pad = createPad();
     pad.bass.connect(masterVolume);
@@ -208,31 +216,6 @@ const SiteSound = (function () {
     noise.start(now);
   }
 
-  // A motorbike engine revving: a buzzy wave whose pitch climbs and falls.
-  function playEngineRev() {
-    if (!soundIsOn) {
-      return;
-    }
-    const now = audioContext.currentTime;
-    const engine = audioContext.createOscillator();
-    const engineTone = audioContext.createBiquadFilter();
-    const engineVolume = audioContext.createGain();
-    engine.type = "sawtooth";
-    engine.frequency.setValueAtTime(45, now);
-    engine.frequency.exponentialRampToValueAtTime(190, now + 0.45);
-    engine.frequency.exponentialRampToValueAtTime(60, now + 1.3);
-    engineTone.type = "lowpass";
-    engineTone.frequency.value = 900;
-    engineVolume.gain.setValueAtTime(0.0001, now);
-    engineVolume.gain.exponentialRampToValueAtTime(0.16, now + 0.08);
-    engineVolume.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-    engine.connect(engineTone);
-    engineTone.connect(engineVolume);
-    engineVolume.connect(audioContext.destination);
-    engine.start(now);
-    engine.stop(now + 1.45);
-  }
-
   // A short beep, used by the F1 start lights. Higher pitch for "lights out".
   function playBeep(isFinalBeep) {
     if (!soundIsOn) {
@@ -252,8 +235,17 @@ const SiteSound = (function () {
   }
 
   return {
+    // Used by music.js to play its instruments through the same volume knob and 3D panner.
+    getAudioContext: function () {
+      return audioContext;
+    },
+    getMusicBus: function () {
+      return musicBus;
+    },
+    getSpatialMusicBus: function () {
+      return spatialMusicBus;
+    },
     playWhoosh: playWhoosh,
-    playEngineRev: playEngineRev,
     playBeep: playBeep,
     turnOn: turnOn,
     turnOff: turnOff,

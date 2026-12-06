@@ -147,11 +147,10 @@
     scrollNudgeButton.classList.toggle("is-ready", !nearBottom);
   });
 
-  // ---------- Bike card: click to rev the engine ----------
+  // ---------- Bike card: click to rev the tachometer (silent, he disliked the engine sound) ----------
   const bikeCard = document.getElementById("bike-card");
   const tachNeedle = document.getElementById("tach-needle");
   bikeCard.addEventListener("click", function () {
-    SiteSound.playEngineRev();
     bikeCard.classList.remove("is-shaking");
     void bikeCard.offsetWidth; // restarts the shake animation if clicked again quickly
     bikeCard.classList.add("is-shaking");
@@ -183,24 +182,6 @@
       SiteSound.playBeep(true);
       lightsAreRunning = false;
     }, 350 + startLights.length * 550 + 700);
-  });
-
-  // ---------- Copy email (text highlighting is switched off, so this replaces it) ----------
-  const copyEmailButton = document.getElementById("copy-email");
-  const copyEmailAction = document.getElementById("copy-email-action");
-  copyEmailButton.addEventListener("click", function () {
-    const email = copyEmailButton.dataset.email;
-    navigator.clipboard
-      .writeText(email)
-      .then(function () {
-        copyEmailAction.textContent = "Copied ✓";
-      })
-      .catch(function () {
-        copyEmailAction.textContent = "Copy failed";
-      });
-    setTimeout(function () {
-      copyEmailAction.textContent = "Copy email";
-    }, 2200);
   });
 
   // ---------- Sound on / off button in the top bar ----------

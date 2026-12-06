@@ -31,6 +31,66 @@ const SmoothScroll = (function () {
     });
   });
 
+  // ---------- Nav bar: a red pill slides to the link of the section you're reading ----------
+  const navMarker = document.querySelector(".nav-marker");
+  const navLinks = document.querySelectorAll(".nav-links a");
+
+  function highlightNavLink(activeLink) {
+    navLinks.forEach(function (link) {
+      link.classList.toggle("is-current", link === activeLink);
+    });
+    if (!activeLink) {
+      navMarker.style.opacity = 0;
+      return;
+    }
+    navMarker.style.opacity = 1;
+    navMarker.style.width = activeLink.offsetWidth + "px";
+    navMarker.style.transform = "translateX(" + activeLink.offsetLeft + "px)";
+  }
+
+  // On every scroll: the current section is the last one whose top has passed
+  // the middle of the screen (or 85% for the short last section, which can't reach the middle).
+  function updateCurrentNavLink() {
+    let currentLink = null;
+    navLinks.forEach(function (link) {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (!section) {
+        return;
+      }
+      const lineToPass = section.id === "contact" ? 0.85 : 0.5;
+      if (section.getBoundingClientRect().top < window.innerHeight * lineToPass) {
+        currentLink = link;
+      }
+    });
+    highlightNavLink(currentLink);
+  }
+
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: updateCurrentNavLink });
+
+  // ---------- Music builds up as you scroll ----------
+  // Each section says how much music it wants (data-music-level in index.html).
+  document.querySelectorAll("[data-music-level]").forEach(function (section) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top 60%",
+      end: "bottom 60%",
+      onToggle: function (trigger) {
+        if (trigger.isActive) {
+          Music.setLevel(Number(section.dataset.musicLevel));
+        }
+      },
+    });
+  });
+  // Back at the very top: only the calm pad.
+  ScrollTrigger.create({
+    trigger: ".hero",
+    start: "top top",
+    end: "bottom 60%",
+    onEnterBack: function () {
+      Music.setLevel(0);
+    },
+  });
+
   // ---------- Cards and text slide up as they come into view ----------
   ScrollTrigger.batch(".reveal-up", {
     start: "top 88%",
@@ -65,13 +125,30 @@ const SmoothScroll = (function () {
     });
   }
 
+  // Inside the current statement, fill its words and its bar as you scroll,
+  // so even a tiny trackpad scroll visibly changes something.
+  function fillStatement(statementIndex, progressInsideStatement) {
+    const statement = statements[statementIndex];
+    const words = statement.querySelectorAll(".word");
+    // All words are filled by 70% of the way through, then the bar finishes.
+    const wordsToFill = Math.ceil((progressInsideStatement / 0.7) * words.length);
+    words.forEach(function (word, wordIndex) {
+      word.classList.toggle("is-filled", wordIndex < wordsToFill);
+    });
+    statement.querySelector(".statement-bar-fill").style.transform =
+      "scaleX(" + progressInsideStatement + ")";
+  }
+
   ScrollTrigger.create({
     trigger: "#how-i-work",
     start: "top top",
     end: "bottom bottom",
     onUpdate: function (trigger) {
       const lastIndex = statements.length - 1;
-      showStatement(Math.min(lastIndex, Math.floor(trigger.progress * statements.length)));
+      const position = Math.min(trigger.progress * statements.length, statements.length - 0.0001);
+      const currentIndex = Math.min(lastIndex, Math.floor(position));
+      showStatement(currentIndex);
+      fillStatement(currentIndex, position - currentIndex);
     },
   });
   showStatement(0);
@@ -100,7 +177,7 @@ const SmoothScroll = (function () {
   if (counter) {
     const countState = { value: Number(counter.dataset.from) };
     ScrollTrigger.create({
-      trigger: ".big-number-block",
+      trigger: ".win-card-counter",
       start: "top 75%",
       once: true,
       onEnter: function () {

@@ -43,12 +43,13 @@
     <a class="logo" href="#top" data-hover-sound>SP<span class="logo-dot">.</span></a>
 
     <nav class="nav-links" aria-label="Sections">
-      <a href="#how-i-work" data-hover-sound>How I work</a>
       <a href="#experience" data-hover-sound>Experience</a>
-      <a href="#projects" data-hover-sound>Projects</a>
       <a href="#skills" data-hover-sound>Skills</a>
+      <a href="#projects" data-hover-sound>Projects</a>
+      <a href="#how-i-work" data-hover-sound>How I work</a>
       <a href="#me" data-hover-sound>Beyond work</a>
       <a href="#contact" data-hover-sound>Contact</a>
+      <span class="nav-marker" aria-hidden="true"></span>
     </nav>
 
     <button class="sound-toggle" id="sound-toggle" aria-label="Turn sound on or off" data-hover-sound>
@@ -57,9 +58,14 @@
     </button>
   </header>
 
+  <!-- Contact buttons floating on the right. js/sections.js fills this from content.js,
+       and js/contact-dock.js flies them into the Contact section at the end of the page. -->
+  <nav class="contact-dock" id="contact-dock" aria-label="Contact"></nav>
+
   <!-- ===== 3. HERO ===== -->
   <main id="top">
     <section class="hero">
+      <div class="hero-row">
       <div class="hero-text">
         <p class="hero-role reveal">Siddharth Pal · Associate Product Engineer</p>
 
@@ -99,6 +105,7 @@
           </p>
         </div>
       </aside>
+      </div>
 
       <div class="scroll-hint reveal" aria-hidden="true">
         <span>Scroll</span>
@@ -113,27 +120,30 @@
 
     <!-- The sections below are empty shells. js/sections.js fills them
          with the text from js/content.js. -->
-    <section class="section how-i-work" id="how-i-work"></section>
-    <section class="section experience" id="experience"></section>
-    <section class="section projects" id="projects"></section>
-    <section class="section skills" id="skills"></section>
-    <section class="section beyond-work" id="me"></section>
+    <section class="section experience" id="experience" data-music-level="1"></section>
+    <section class="section skills" id="skills" data-music-level="2"></section>
+    <section class="section projects" id="projects" data-music-level="3"></section>
+    <section class="section how-i-work" id="how-i-work" data-music-level="4"></section>
+    <section class="section beyond-work" id="me" data-music-level="4"></section>
     <section class="section video-message" id="video"></section>
-    <section class="section contact" id="contact"></section>
+    <section class="section contact" id="contact" data-music-level="1"></section>
   </main>
 
   <!-- Libraries (copied into the repo, so the site never depends on another server) -->
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/Flip.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
 
   <!-- Our own code. The order matters: content first, then what uses it. -->
   <script src="js/content.js"></script>
   <script src="js/sound.js"></script>
+  <script src="js/music.js"></script>
   <script src="js/wafer.js"></script>
   <script src="js/sections.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/scroll-animations.js"></script>
+  <script src="js/contact-dock.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

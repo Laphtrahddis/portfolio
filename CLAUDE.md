@@ -4,7 +4,7 @@ Live at https://laphtrahddis.github.io/portfolio/ (GitHub Pages, deploys automat
 
 ## How the site is built
 Plain static site: HTML + CSS + JavaScript. No build step, no framework, no npm.
-Libraries are copied into `js/vendor/` (GSAP + ScrollTrigger for animation, Lenis for smooth scroll),
+Libraries are copied into `js/vendor/` (GSAP + ScrollTrigger + Flip for animation, Lenis for smooth scroll),
 so the site never depends on another server.
 
 | File | What it does |
@@ -12,9 +12,11 @@ so the site never depends on another server.
 | `index.html` | Page skeleton: entrance screen, top bar, hero, and empty `<section>` shells. |
 | `js/content.js` | **All text below the hero.** Edit wording, projects, skills, hobbies here only. |
 | `js/sections.js` | Builds each section's HTML from `SITE_CONTENT`. One `renderX()` function per section. |
-| `js/scroll-animations.js` | Lenis smooth scroll + every scroll-driven animation (pinned statements, sideways projects, counters). |
-| `js/main.js` | Entrance + hero animation, Enter buttons, sound toggle, chip-card tilt, scroll nudge, card interactions (bike rev, F1 lights, copy email). |
-| `js/sound.js` | All audio, generated live with the Web Audio API (no audio files). 3D "surround" via an HRTF panner that follows the cursor. |
+| `js/scroll-animations.js` | Lenis smooth scroll + every scroll-driven animation (nav marker, music levels, pinned statements, sideways projects, counters). |
+| `js/main.js` | Entrance + hero animation, Enter buttons, sound toggle, chip-card tilt, scroll nudge, card interactions (bike tachometer, F1 lights). |
+| `js/sound.js` | Audio engine: ambient pad, sound effects, 3D "surround" via an HRTF panner that follows the cursor. No audio files. |
+| `js/music.js` | Generated music that builds as you scroll (piano → drums → bass → snare). Each `<section>` sets its level with `data-music-level` in `index.html`. |
+| `js/contact-dock.js` | Floating contact buttons on the right; they fly (GSAP Flip) into the Contact section at the end of the page. Buttons are defined in `SITE_CONTENT.contact.buttons`. |
 | `js/wafer.js` | Background canvas: silicon-wafer dots that react to the cursor, ripples, idle laser scan. |
 | `js/cursor.js` | Custom cursor (mouse devices only) and hover ticks. |
 | `css/style.css` | Base styles, colours, entrance, top bar, hero, chip resume card. |
@@ -28,6 +30,9 @@ so the site never depends on another server.
 - Sound only starts after a click (browser rule), always has an on/off toggle.
 - Laptop first; phones get a simpler vertical layout (breakpoint 760px; 1100px for the hero card).
 - Honesty: only claims Siddharth can explain in an interview. Never name clients. Never feature AutoCV.
+
+## Section order
+Hero → Experience → Skills → Projects → How I work → Beyond work → (Video) → Contact.
 
 ## Code style
 Readable, human-style code: descriptive variable names, short comments explaining *why*, no clever one-liners.

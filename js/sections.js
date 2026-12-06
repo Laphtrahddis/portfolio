@@ -64,10 +64,18 @@ const Sections = (function () {
     const content = SITE_CONTENT.howIWork;
     const statementsHtml = content.statements
       .map(function (statement, index) {
+        // Each word gets its own span, so words can fill in one by one while you scroll.
+        const wordsHtml = statement.headline
+          .split(" ")
+          .map(function (word) {
+            return '<span class="word">' + safe(word) + "</span>";
+          })
+          .join(" ");
         return (
           '<article class="statement" data-statement-index="' + index + '">' +
-          '<h3 class="statement-headline">' + safe(statement.headline) + "</h3>" +
+          '<h3 class="statement-headline">' + wordsHtml + "</h3>" +
           '<p class="statement-detail">' + safe(statement.detail) + "</p>" +
+          '<span class="statement-bar"><span class="statement-bar-fill"></span></span>' +
           "</article>"
         );
       })
@@ -111,18 +119,30 @@ const Sections = (function () {
       })
       .join("");
 
-    const winsHtml = content.wins
-      .map(function (win) {
+    const highlightsHtml = content.highlights
+      .map(function (highlight) {
+        if (highlight.type === "counter") {
+          return (
+            '<article class="win-card win-card-counter reveal-up">' +
+            '<h4 class="win-title">' + safe(highlight.title) + "</h4>" +
+            '<p class="big-number" aria-label="' + safe(highlight.from + " seconds down to " + highlight.to + " seconds") + '">' +
+            '<span class="big-number-value" data-from="' + highlight.from + '" data-to="' + highlight.to + '">' +
+            highlight.from + "</span>" +
+            '<span class="big-number-unit">' + safe(highlight.unit) + "</span>" +
+            "</p>" +
+            '<p class="win-text">' + safe(highlight.text) + "</p>" +
+            "</article>"
+          );
+        }
         return (
           '<article class="win-card reveal-up">' +
-          '<h4 class="win-title">' + safe(win.title) + "</h4>" +
-          '<p class="win-text">' + safe(win.text) + "</p>" +
+          '<h4 class="win-title">' + safe(highlight.title) + "</h4>" +
+          '<p class="win-text">' + safe(highlight.text) + "</p>" +
           "</article>"
         );
       })
       .join("");
 
-    const bigNumber = content.bigNumber;
 
     document.getElementById("experience").innerHTML =
       '<div class="section-inner">' +
@@ -136,6 +156,7 @@ const Sections = (function () {
       "</div>" +
       '<p class="experience-summary reveal-up">' + safe(content.summary) + "</p>" +
 
+      '<div class="wins">' + highlightsHtml + "</div>" +
       '<div class="ownership">' +
       '<h3 class="ownership-title reveal-up">' + safe(content.ownershipTitle) + "</h3>" +
       '<div class="ownership-track">' +
@@ -144,16 +165,6 @@ const Sections = (function () {
       "</div>" +
       "</div>" +
 
-      '<div class="big-number-block">' +
-      '<p class="big-number" aria-label="' + safe(bigNumber.from + " seconds down to " + bigNumber.to + " seconds") + '">' +
-      '<span class="big-number-value" data-from="' + bigNumber.from + '" data-to="' + bigNumber.to + '">' +
-      bigNumber.from + "</span>" +
-      '<span class="big-number-unit">' + safe(bigNumber.unit) + "</span>" +
-      "</p>" +
-      '<p class="big-number-caption">' + safe(bigNumber.caption) + "</p>" +
-      "</div>" +
-
-      '<div class="wins">' + winsHtml + "</div>" +
       "</div>";
   }
 
@@ -274,7 +285,7 @@ const Sections = (function () {
       '<div class="bento">' +
 
       // Bike: click to rev the engine
-      '<button class="bento-card bike-card reveal-up" id="bike-card" aria-label="Rev the engine">' +
+      '<button class="bento-card bike-card reveal-up" id="bike-card" aria-label="Rev the tachometer">' +
       '<svg class="tachometer" viewBox="0 0 120 100" aria-hidden="true">' +
       tachometerTicks +
       '<line x1="60" y1="64" x2="60" y2="26" class="tach-needle" id="tach-needle"/>' +
@@ -311,7 +322,6 @@ const Sections = (function () {
       '<h3 class="bento-title">' + safe(content.pcBuild.title) + "</h3>" +
       '<ul class="receipt-parts">' + partsHtml + "</ul>" +
       '<p class="bento-text">' + safe(content.pcBuild.story) + "</p>" +
-      '<span class="receipt-stamp">' + safe(content.pcBuild.stamp) + "</span>" +
       "</article>" +
 
       // YouTube watchlist
@@ -353,33 +363,72 @@ const Sections = (function () {
   }
 
   // ---------- 10. Contact ----------
-  function renderContact() {
+  // Small icons for the contact buttons (simple SVG drawings).
+  const CONTACT_ICONS = {
+    email:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/>' +
+      '<path d="M4 7l8 6 8-6"/></svg>',
+    linkedin:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/>' +
+      '<path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7S16.5 11.5 16.5 13v4"/></svg>',
+    github:
+      '<svg viewBox="0 0 16 16" aria-hidden="true" class="icon-filled"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+    resume:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+  };
+
+  // The floating contact buttons (right side of the screen).
+  function renderContactDock() {
     const content = SITE_CONTENT.contact;
-    const linksHtml = content.links
-      .map(function (link) {
+    const buttonsHtml = content.buttons
+      .map(function (button) {
+        const inner =
+          '<span class="dock-icon">' + (CONTACT_ICONS[button.icon] || "") + "</span>" +
+          '<span class="dock-label">' + safe(button.label) + "</span>";
+        if (button.action === "copy") {
+          return (
+            '<button class="dock-button" data-flip-id="' + safe(button.icon) + '" data-copy="' + safe(button.value) +
+            '" data-label="' + safe(button.label) + '" data-hover-sound>' + inner + "</button>"
+          );
+        }
+        const isDownload = button.action === "download";
         return (
-          '<a class="contact-link" href="' + safe(link.url) + '" target="_blank" rel="noopener" data-hover-sound>' +
-          safe(link.name) + ' <span aria-hidden="true">↗</span></a>'
+          '<a class="dock-button" data-flip-id="' + safe(button.icon) + '" href="' + safe(button.value) + '"' +
+          (isDownload ? " download" : ' target="_blank" rel="noopener"') +
+          " data-hover-sound>" + inner + "</a>"
         );
       })
       .join("");
+    document.getElementById("contact-dock").innerHTML = buttonsHtml;
+  }
+
+  // Tiny Indian flag (saffron, white with the navy chakra, green).
+  const INDIAN_FLAG =
+    '<svg class="indian-flag" viewBox="0 0 30 20" aria-label="India">' +
+    '<rect width="30" height="20" rx="2" fill="#fff"/>' +
+    '<rect width="30" height="6.67" rx="2" fill="#ff9933"/>' +
+    '<rect y="6.66" width="30" height="0.5" fill="#ff9933"/>' +
+    '<rect y="13.33" width="30" height="6.67" rx="2" fill="#138808"/>' +
+    '<rect y="12.84" width="30" height="0.5" fill="#138808"/>' +
+    '<circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.6"/>' +
+    '<circle cx="15" cy="10" r="0.6" fill="#000080"/>' +
+    "</svg>";
+
+  function renderContact() {
+    const content = SITE_CONTENT.contact;
+    const currentYear = new Date().getFullYear();
 
     document.getElementById("contact").innerHTML =
       '<div class="section-inner">' +
       sectionLabel(content.label) +
       '<h2 class="contact-title reveal-up">' + safe(content.title) + "</h2>" +
       '<p class="contact-text reveal-up">' + safe(content.text) + "</p>" +
-      '<div class="contact-actions reveal-up">' +
-      '<button class="copy-email" id="copy-email" data-email="' + safe(content.email) + '" data-hover-sound>' +
-      '<span class="copy-email-address">' + safe(content.email) + "</span>" +
-      '<span class="copy-email-action" id="copy-email-action">Copy email</span>' +
-      "</button>" +
-      linksHtml +
-      '<a class="contact-link" href="resume/Siddharth_Pal_Resume.pdf" download data-hover-sound>Resume <span aria-hidden="true">↓</span></a>' +
-      "</div>" +
+      // The floating buttons land here at the end of the page.
+      '<div class="contact-dock-slot" id="contact-dock-slot"></div>' +
       '<footer class="site-footer">' +
-      "<span>© 2026 Siddharth Pal</span>" +
-      "<span>Hand-built with HTML, CSS &amp; JavaScript. The sound is generated live in your browser.</span>" +
+      '<span class="footer-copyright">© ' + currentYear + " Siddharth Pal</span>" +
+      "<span>Hand-built with HTML, CSS &amp; JavaScript. The music is generated live in your browser.</span>" +
+      '<span class="footer-made-in">Made in ' + INDIAN_FLAG + "</span>" +
       "</footer>" +
       "</div>";
   }
@@ -391,6 +440,7 @@ const Sections = (function () {
   renderBeyondWork();
   renderVideo();
   renderContact();
+  renderContactDock();
 
   return { safe: safe };
 })();
