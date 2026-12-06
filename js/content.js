@@ -174,12 +174,12 @@ const SITE_CONTENT = {
     },
     movies: {
       title: "Films that hit hard",
-      // Each film becomes a small poster. colour = the poster's background.
+      // Each film is a small poster: the image if there is one, else a coloured card with its name.
       favourites: [
-        { name: "Rockstar", year: 2011, colour: "#a5161c" },
-        { name: "La La Land", year: 2016, colour: "#1d2b4f" },
-        { name: "Interstellar", year: 2014, colour: "#141414" },
-        { name: "Shutter Island", year: 2010, colour: "#46524b" },
+        { name: "Rockstar", year: 2011, colour: "#a5161c", poster: "images/films/rockstar.jpg" },
+        { name: "La La Land", year: 2016, colour: "#1d2b4f", poster: "images/films/la-la-land.jpg" },
+        { name: "Interstellar", year: 2014, colour: "#141414", poster: "images/films/interstellar.jpg" },
+        { name: "Shutter Island", year: 2010, colour: "#46524b", poster: "images/films/shutter-island.jpg" },
       ],
       note: "I used to document my life on video, edited in HitFilm Express.",
     },

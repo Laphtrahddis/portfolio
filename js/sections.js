@@ -279,6 +279,13 @@ const Sections = (function () {
 
     const moviesHtml = content.movies.favourites
       .map(function (movie) {
+        if (movie.poster) {
+          return (
+            '<li class="film-poster has-image" style="--poster-colour:' + safe(movie.colour) + '">' +
+            '<img src="' + safe(movie.poster) + '" alt="' + safe(movie.name + " (" + movie.year + ")") + '" loading="lazy">' +
+            "</li>"
+          );
+        }
         return (
           '<li class="film-poster" style="--poster-colour:' + safe(movie.colour) + '">' +
           '<span class="film-year">' + safe(movie.year) + "</span>" +

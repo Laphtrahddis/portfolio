@@ -835,7 +835,18 @@
   fill: #f4efe4;
 }
 
-/* Movies: four small posters, one per film */
+/* Movies: four small posters, one per film. The note sits at the bottom of the card,
+   so the card stays balanced next to the taller PC card. */
+.movies-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.movies-card .bento-text-soft {
+  margin-top: auto;
+}
+
+
 .film-posters {
   list-style: none;
   display: grid;
@@ -868,6 +879,25 @@
   height: 2px;
   background: var(--xpulse-red);
   opacity: 0.9;
+}
+
+/* Real poster images fill the whole card (and skip the red line). */
+.film-poster.has-image {
+  padding: 0;
+  overflow: hidden;
+}
+
+.film-poster.has-image::after {
+  display: none;
+}
+
+.film-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .film-poster:hover {
@@ -1791,7 +1821,7 @@ kbd {
   .film-posters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .film-poster {
+  .film-poster:not(.has-image) {
     aspect-ratio: 4 / 3;
   }
 }
