@@ -343,12 +343,28 @@ const SmoothScroll = (function () {
     jumpToBottom();
   });
 
+  let hasRewound = false;
+
+  // Parks the page at the very bottom while the entrance screen is up. The page
+  // can still grow (fonts, images), so this runs again whenever that may happen.
   function jumpToBottom() {
+    if (hasRewound) {
+      return;
+    }
     window.scrollTo(0, document.documentElement.scrollHeight);
     lenis.scrollTo(document.documentElement.scrollHeight, { immediate: true, force: true });
     ScrollTrigger.update();
   }
   jumpToBottom();
+  if (document.fonts) {
+    document.fonts.ready.then(jumpToBottom);
+  }
+  document.querySelectorAll("img").forEach(function (image) {
+    image.addEventListener("load", jumpToBottom);
+  });
+  window.addEventListener("resize", jumpToBottom);
+  // ScrollTrigger re-measures the page (and adds pin space) on its own schedule.
+  ScrollTrigger.addEventListener("refresh", jumpToBottom);
 
   const REWIND_SECONDS = 2.4;
 
@@ -359,6 +375,7 @@ const SmoothScroll = (function () {
     // Glides from wherever the page is (the bottom, at first) up to the top.
     // Returns how long the trip takes (0 if the page is already at the top).
     rewindToTop: function () {
+      hasRewound = true;
       lenis.start();
       if (window.scrollY < 50) {
         return 0;

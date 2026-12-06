@@ -596,7 +596,7 @@ const Sections = (function () {
       "<picture>" +
       '<source media="(max-width: 760px)" srcset="' + safe(footer.photoSmall || footer.photo) + '">' +
       '<img class="photo-footer-image" src="' + safe(footer.photo) +
-      '" alt="Siddharth in Japan, next to samurai armour" loading="lazy">' +
+      '" alt="Siddharth in Japan, next to samurai armour">' +
       "</picture>" +
       "</div>" +
       '<div class="photo-footer-details">' +

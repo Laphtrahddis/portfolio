@@ -83,7 +83,14 @@
     yearSlot.textContent = new Date().getFullYear();
   });
 
+  let hasEntered = false; // stops a double entry (a click and the Enter key together)
+
   function leaveEntrance(withSound, clickEvent) {
+    if (hasEntered) {
+      return;
+    }
+    hasEntered = true;
+
     // A ripple runs through the wafer dots from wherever the visitor clicked.
     const rippleX = clickEvent && clickEvent.clientX ? clickEvent.clientX : window.innerWidth / 2;
     const rippleY = clickEvent && clickEvent.clientY ? clickEvent.clientY : window.innerHeight / 2;
@@ -98,7 +105,7 @@
     // The page waits at the bottom behind the entrance screen; rewind it to the top
     // while the entrance slides away, and bring in the hero just before it lands.
     document.body.classList.remove("is-locked");
-    const rewindSeconds = SmoothScroll.rewindToTop();
+    SmoothScroll.rewindToTop();
     gsap.to(entrance, {
       yPercent: -100,
       duration: 1.1,
@@ -107,8 +114,8 @@
         entrance.remove();
       },
     });
-    // The hero starts as the page lands (or right away if there was no trip).
-    gsap.delayedCall(Math.max(0.6, rewindSeconds - 0.6), showHero);
+    // The hero animates in straight away, so it is ready by the time the page lands.
+    gsap.delayedCall(0.3, showHero);
   }
 
   enterWithSoundButton.addEventListener("click", function (event) {
@@ -116,6 +123,14 @@
   });
   enterQuietlyButton.addEventListener("click", function (event) {
     leaveEntrance(false, event);
+  });
+
+  // The Enter key works like the big Enter button (with sound).
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !hasEntered) {
+      event.preventDefault(); // don't also "click" whichever button has focus
+      leaveEntrance(true, null);
+    }
   });
 
   // ---------- The chip card tilts in 3D towards the mouse ----------
