@@ -1557,3 +1557,173 @@ kbd {
   }
 
 }
+
+/* ============================================================
+   PHOTO FOOTER (SITE_CONTENT.footer.style = "photo")
+   The page colour fades into the wall colour of the Japan photo, and the
+   photo's own edges fade out, so the picture looks like part of the page.
+   Set style to "classic" in content.js to get the old plain footer back.
+   ============================================================ */
+.contact.has-photo-footer .section-inner {
+  padding-bottom: 0;
+}
+
+.photo-footer {
+  /* Wall colours sampled from the photo (top of the wall, then lower down). */
+  --wall-top: #b274ae;
+  --wall-low: #b75cae;
+  --wall-shadow: #4a2245;
+
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(24px, 4vh, 48px);
+  padding-top: clamp(40px, 7vh, 80px);
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 242, 238, 0) 0%,
+    #d8c3d4 18%,
+    var(--wall-top) 42%,
+    var(--wall-low) 100%
+  );
+}
+
+.photo-footer-buttons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--page-padding);
+}
+
+.photo-footer .contact-dock-slot {
+  justify-content: center;
+  margin-top: 0;
+}
+
+.photo-footer-stage {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 1000px);
+  margin: -12px auto 0;
+}
+
+.photo-footer-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3 / 1; /* a thin strip, thinner than a phone photo */
+  object-fit: cover;
+  object-position: 50% 35%; /* keeps his face and raised fist in frame */
+  /* Fade the left, right and top edges into the wall colour around it. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Small print along the bottom, on a soft dark band so it stays readable. */
+.photo-footer-details {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 56px var(--page-padding) 18px;
+  background: linear-gradient(to top, rgba(40, 14, 38, 0.78), rgba(40, 14, 38, 0));
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.photo-footer-details .india-clock,
+.photo-footer-details .footer-shortcut-hint {
+  color: inherit;
+}
+
+.photo-footer-details kbd {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.photo-footer-details .indian-flag {
+  box-shadow: none;
+}
+
+.photo-footer-caption {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+/* ---------- Tiny looping clip at the end of "Beyond work" ---------- */
+/* Sits beside the La La Land line, on the left, away from the floating contact buttons. */
+.beyond-closing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.tiny-clip {
+  flex: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.tiny-clip-video {
+  display: block;
+  width: 96px; /* about the tip of a thumb on a 13-inch laptop */
+  height: 96px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--line);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tiny-clip figcaption {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tiny-clip:hover .tiny-clip-video {
+    transform: scale(1.8);
+  }
+}
+
+@media (max-width: 760px) {
+  .photo-footer-stage {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .photo-footer-image {
+    aspect-ratio: 1.6 / 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+  }
+  .photo-footer-details {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+    padding-top: 18px;
+    background: var(--wall-shadow);
+  }
+  .beyond-closing {
+    align-items: center;
+  }
+}

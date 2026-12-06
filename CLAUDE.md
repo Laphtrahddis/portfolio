@@ -43,6 +43,8 @@ Readable, human-style code: descriptive variable names, short comments explainin
 - **Change text:** edit `js/content.js` (includes `quotes`: film/music lines placed around the site, and `photo`).
 - **Add the photo:** put it in `images/` and set `SITE_CONTENT.photo` to its path; it appears at the top of the resume card.
 - **Add a project:** add an object to `SITE_CONTENT.projects.items` (pictures: `wafer`, `coins`, `brackets`, or add a new SVG in `PROJECT_PICTURES` in `sections.js`).
+- **Footer style:** `SITE_CONTENT.footer.style` = `"photo"` (Japan photo footer, page fades into the photo) or `"classic"` (old plain footer). One-word switch, nothing else to change.
+- **Tiny clip:** `SITE_CONTENT.beyondWork.tinyClip` (thumb-sized muted loop at the end of Beyond work; files in `images/pikachu.*`). Empty `video` hides it.
 - **Add the video message:** put the unlisted YouTube video ID in `SITE_CONTENT.video.youtubeVideoId`. The section appears automatically.
 - **Add a section:** text in `content.js` → empty `<section id>` in `index.html` → `renderX()` in `sections.js` → styles in `sections.css` → nav link in `index.html`.
 - **Run locally:** `python -m http.server 8000` in this folder, open http://localhost:8000.

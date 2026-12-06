@@ -94,9 +94,10 @@
     toggleClass: { targets: dock, className: "is-tucked" },
   });
 
+  // Land when the slot itself comes into view (works for both footer styles).
   ScrollTrigger.create({
-    trigger: "#contact",
-    start: "top 45%",
+    trigger: landingSlot,
+    start: "top 85%",
     onEnter: function () {
       moveButtons(landingSlot, true);
     },

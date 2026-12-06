@@ -445,8 +445,26 @@ const Sections = (function () {
       "</article>" +
 
       "</div>" +
+      '<div class="beyond-closing">' +
       quoteHtml("beyondWork", "reveal-up") +
+      tinyClipHtml(content.tinyClip) +
+      "</div>" +
       "</div>";
+  }
+
+  // A thumb-sized looping clip (muted, so browsers allow autoplay).
+  function tinyClipHtml(clip) {
+    if (!clip || !clip.video) return "";
+    return (
+      '<figure class="tiny-clip reveal-up">' +
+      '<video class="tiny-clip-video" autoplay muted loop playsinline preload="metadata" poster="' +
+      safe(clip.poster) + '">' +
+      (clip.videoWebm ? '<source src="' + safe(clip.videoWebm) + '" type="video/webm">' : "") +
+      '<source src="' + safe(clip.video) + '" type="video/mp4">' +
+      "</video>" +
+      "<figcaption>" + safe(clip.caption) + "</figcaption>" +
+      "</figure>"
+    );
   }
 
   // ---------- 9. Video (only shown once a YouTube ID is filled in) ----------
@@ -522,23 +540,56 @@ const Sections = (function () {
 
   function renderContact() {
     const content = SITE_CONTENT.contact;
+    const footer = SITE_CONTENT.footer;
+    const usePhotoFooter = footer.style === "photo" && footer.photo;
     const currentYear = new Date().getFullYear();
 
-    document.getElementById("contact").innerHTML =
-      '<div class="section-inner">' +
-      quoteHtml("contact", "contact-quote reveal-up") +
-      sectionLabel(content.label) +
-      '<h2 class="contact-title reveal-up">' + safe(content.title) + "</h2>" +
-      '<p class="contact-text reveal-up">' + safe(content.text) + "</p>" +
-      // The floating buttons land here at the end of the page.
-      '<div class="contact-dock-slot" id="contact-dock-slot"></div>' +
-      '<footer class="site-footer">' +
+    // The small print, shared by both footer styles.
+    const footerDetails =
       '<span class="footer-copyright">© ' + currentYear + " Siddharth Pal</span>" +
       '<span class="india-clock" id="india-clock"></span>' +
       '<span class="footer-shortcut-hint">Press <kbd>?</kbd> for shortcuts</span>' +
-      '<span class="footer-made-in">Made in ' + INDIAN_FLAG + "</span>" +
-      "</footer>" +
-      "</div>";
+      '<span class="footer-made-in">Made in ' + INDIAN_FLAG + "</span>";
+
+    // The floating buttons land in this slot at the end of the page.
+    const dockSlot = '<div class="contact-dock-slot" id="contact-dock-slot"></div>';
+
+    const introHtml =
+      quoteHtml("contact", "contact-quote reveal-up") +
+      sectionLabel(content.label) +
+      '<h2 class="contact-title reveal-up">' + safe(content.title) + "</h2>" +
+      '<p class="contact-text reveal-up">' + safe(content.text) + "</p>";
+
+    if (!usePhotoFooter) {
+      // Classic footer: buttons under the text, then one thin line of small print.
+      document.getElementById("contact").innerHTML =
+        '<div class="section-inner">' +
+        introHtml +
+        dockSlot +
+        '<footer class="site-footer">' + footerDetails + "</footer>" +
+        "</div>";
+      return;
+    }
+
+    // Photo footer: the page colour fades into the Japan photo; buttons sit above
+    // his head on the plain wall, and the small print runs along the bottom.
+    document.getElementById("contact").classList.add("has-photo-footer");
+    document.getElementById("contact").innerHTML =
+      '<div class="section-inner">' + introHtml + "</div>" +
+      '<footer class="photo-footer">' +
+      '<div class="photo-footer-buttons">' + dockSlot + "</div>" +
+      '<div class="photo-footer-stage">' +
+      "<picture>" +
+      '<source media="(max-width: 760px)" srcset="' + safe(footer.photoSmall || footer.photo) + '">' +
+      '<img class="photo-footer-image" src="' + safe(footer.photo) +
+      '" alt="Siddharth in Japan, next to samurai armour" loading="lazy">' +
+      "</picture>" +
+      "</div>" +
+      '<div class="photo-footer-details">' +
+      footerDetails +
+      '<span class="photo-footer-caption">' + safe(footer.photoCaption) + "</span>" +
+      "</div>" +
+      "</footer>";
   }
 
   // ---------- Hero extras: entrance quote, photo, and the dies of the 3D wafer ----------

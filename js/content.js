@@ -234,6 +234,13 @@ const SITE_CONTENT = {
       text:
         "Big F1 fan. And as a kid: GTA, Minecraft, CS, Valorant, Fortnite, Rocket League.",
     },
+    // Tiny looping clip at the end of the section (no sound). Leave video empty to hide it.
+    tinyClip: {
+      video: "images/pikachu.mp4",
+      videoWebm: "images/pikachu.webm",
+      poster: "images/pikachu-poster.jpg",
+      caption: "Me, in Japan.",
+    },
   },
 
   // ---------- Video message (hidden until videoId is filled in) ----------
@@ -257,5 +264,15 @@ const SITE_CONTENT = {
       { icon: "github", label: "GitHub", action: "link", value: "https://github.com/Laphtrahddis" },
       { icon: "resume", label: "Resume", action: "download", value: "resume/Siddharth_Pal_Resume.pdf" },
     ],
+  },
+
+  // ---------- Footer ----------
+  footer: {
+    // "photo"   = the Japan photo footer (page colour fades into the photo).
+    // "classic" = the old plain footer (one thin line of text). Switch back any time.
+    style: "photo",
+    photo: "images/japan-footer.jpg",
+    photoSmall: "images/japan-footer-small.jpg", // used on phones
+    photoCaption: "This photo was taken in Japan.",
   },
 };
