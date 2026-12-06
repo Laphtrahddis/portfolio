@@ -14,7 +14,8 @@
   const dock = document.getElementById("contact-dock");
   const landingSlot = document.getElementById("contact-dock-slot");
   const buttons = Array.from(dock.querySelectorAll(".dock-button"));
-  const isPhone = window.matchMedia("(max-width: 760px)").matches;
+  // Below 1100px (tablets, phones) the floating dock would cover the content.
+  const isNarrowScreen = window.matchMedia("(max-width: 1100px)").matches;
 
   // ---------- What each button does when clicked ----------
   buttons.forEach(function (button) {
@@ -39,8 +40,8 @@
     });
   });
 
-  // On phones there is no room for a floating dock: the buttons simply live in the Contact section.
-  if (isPhone) {
+  // On tablets and phones there is no room for a floating dock: the buttons simply live in the footer.
+  if (isNarrowScreen) {
     buttons.forEach(function (button) {
       landingSlot.appendChild(button);
     });
@@ -87,12 +88,17 @@
     },
   });
 
-  ScrollTrigger.create({
-    trigger: "#projects",
-    start: "top top",
-    end: "bottom 90%",
-    toggleClass: { targets: dock, className: "is-tucked" },
-  });
+  // Tucked away while the project cards are on screen (they reach the right edge,
+  // where the dock sits). Measured live from the cards' box, which also works
+  // while they are pinned and sliding sideways.
+  const projectCards = document.querySelector(".projects-pin") || document.getElementById("projects");
+  function updateTuck() {
+    const box = projectCards.getBoundingClientRect();
+    const cardsOnScreen = box.top < window.innerHeight * 0.75 && box.bottom > window.innerHeight * 0.25;
+    dock.classList.toggle("is-tucked", cardsOnScreen);
+  }
+  window.addEventListener("scroll", updateTuck, { passive: true });
+  updateTuck();
 
   // Land when the slot itself comes into view (works for both footer styles).
   ScrollTrigger.create({
