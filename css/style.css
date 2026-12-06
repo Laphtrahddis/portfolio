@@ -60,6 +60,18 @@ body.is-locked {
   overflow: hidden;
 }
 
+/* Lenis normally uses overflow: clip while stopped, which also blocks scrolling
+   from code in Chrome. "hidden" still stops the visitor but lets us park the
+   page at the bottom behind the entrance screen. */
+html.lenis.lenis-stopped:not(.lenis-autoToggle) {
+  overflow: hidden;
+}
+
+/* Nothing (like the turning rays) may ever create a sideways scrollbar. */
+body {
+  overflow-x: clip;
+}
+
 /* ---------- Background wafer canvas ---------- */
 #wafer {
   position: fixed;

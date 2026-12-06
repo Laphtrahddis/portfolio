@@ -98,7 +98,7 @@
     // The page waits at the bottom behind the entrance screen; rewind it to the top
     // while the entrance slides away, and bring in the hero just before it lands.
     document.body.classList.remove("is-locked");
-    SmoothScroll.rewindToTop();
+    const rewindSeconds = SmoothScroll.rewindToTop();
     gsap.to(entrance, {
       yPercent: -100,
       duration: 1.1,
@@ -107,7 +107,8 @@
         entrance.remove();
       },
     });
-    gsap.delayedCall(SmoothScroll.rewindSeconds - 0.5, showHero);
+    // The hero starts as the page lands (or right away if there was no trip).
+    gsap.delayedCall(Math.max(0.6, rewindSeconds - 0.6), showHero);
   }
 
   enterWithSoundButton.addEventListener("click", function (event) {

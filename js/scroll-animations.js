@@ -357,8 +357,12 @@ const SmoothScroll = (function () {
       lenis.start();
     },
     // Glides from wherever the page is (the bottom, at first) up to the top.
+    // Returns how long the trip takes (0 if the page is already at the top).
     rewindToTop: function () {
       lenis.start();
+      if (window.scrollY < 50) {
+        return 0;
+      }
       lenis.scrollTo(0, {
         duration: REWIND_SECONDS,
         force: true,
@@ -369,8 +373,8 @@ const SmoothScroll = (function () {
             : 1 - Math.pow(-2 * progress + 2, 3) / 2;
         },
       });
+      return REWIND_SECONDS;
     },
-    rewindSeconds: REWIND_SECONDS,
     scrollBy: function (pixels) {
       lenis.scrollTo(window.scrollY + pixels, { duration: 1.4 });
     },
