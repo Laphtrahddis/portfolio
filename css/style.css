@@ -571,8 +571,6 @@ main {
   transform: rotateX(62deg) rotateZ(-18deg);
   transform-style: preserve-3d;
   pointer-events: auto;
-  /* the flat edge every real wafer has ("the flat"), cut with a clip-path */
-  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 93%);
 }
 
 .wafer-die {
