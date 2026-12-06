@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddharth Pal · Product Engineer</title>
+  <meta name="description" content="Siddharth Pal: product engineer from India. Give me the resources, I'll learn anything.">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- The background: a grid of dots laid out like chips on a silicon wafer.
+       It is drawn by js/wafer.js on this canvas. -->
+  <canvas id="wafer" aria-hidden="true"></canvas>
+
+  <!-- Custom cursor: a small red dot, and a ring that follows it a little late. -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===== 1. ENTRANCE SCREEN ===== -->
+  <section class="entrance" id="entrance">
+    <p class="entrance-label">Portfolio · 2026</p>
+
+    <h1 class="entrance-name" aria-label="Siddharth Pal">
+      <span class="name-line" data-split>SIDDHARTH</span>
+      <span class="name-line" data-split>PAL</span>
+    </h1>
+
+    <p class="entrance-hint">Best with headphones</p>
+
+    <button class="enter-button" id="enter-with-sound" data-hover-sound>
+      <span class="enter-pulse" aria-hidden="true"></span>
+      Enter
+    </button>
+    <button class="enter-quiet" id="enter-quietly">or enter without sound</button>
+  </section>
+
+  <!-- ===== 2. TOP BAR (always visible after entering) ===== -->
+  <header class="top-bar">
+    <a class="logo" href="#top" data-hover-sound>SP<span class="logo-dot">.</span></a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how-i-work" data-hover-sound>How I work</a>
+      <a href="#experience" data-hover-sound>Experience</a>
+      <a href="#projects" data-hover-sound>Projects</a>
+      <a href="#me" data-hover-sound>Beyond work</a>
+      <a href="#contact" data-hover-sound>Contact</a>
+    </nav>
+
+    <button class="sound-toggle" id="sound-toggle" aria-label="Turn sound on or off" data-hover-sound>
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+  </header>
+
+  <!-- ===== 3. HERO ===== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-role reveal">Siddharth Pal · Associate Product Engineer</p>
+
+        <h2 class="hero-headline">
+          <span class="reveal-line"><span>Give me the resources.</span></span>
+          <span class="reveal-line"><span>I'll learn <em>anything.</em></span></span>
+        </h2>
+
+        <p class="hero-sub reveal">
+          And I'll make working with me the easiest part of your day.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="resume-button" href="resume/Siddharth_Pal_Resume.pdf" download data-hover-sound>
+            Download Resume
+            <span class="resume-arrow" aria-hidden="true">↓</span>
+          </a>
+          <span class="hero-location">Open to Hyderabad &amp; Bangalore</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint reveal" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Placeholder so the page can scroll. The real sections come in the next steps. -->
+    <section class="next-steps" id="how-i-work">
+      <p>More coming soon.</p>
+    </section>
+  </main>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/wafer.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

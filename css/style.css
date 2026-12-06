@@ -1,0 +1,493 @@
+/* ============================================================
+   Siddharth Pal portfolio: styles
+   Light theme, one accent colour (Hero XPulse red), no text selection.
+   ============================================================ */
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Colours and sizes used everywhere. Change them here, and the whole site follows. */
+:root {
+  --paper: #f4f2ee;        /* warm off-white background */
+  --ink: #121212;          /* almost black text */
+  --ink-soft: #6b6862;     /* grey text for small labels */
+  --line: #d9d5cd;         /* thin borders */
+  --xpulse-red: #d71920;   /* the red of his Hero XPulse */
+  --page-padding: clamp(20px, 4vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter Tight", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* RULE: nobody can highlight text anywhere on the site. */
+* {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* While the entrance screen is showing, the page cannot scroll. */
+body.is-locked {
+  overflow: hidden;
+}
+
+/* ---------- Background wafer canvas ---------- */
+#wafer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Custom cursor (only on devices with a mouse) ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1000;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--xpulse-red);
+}
+
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1.5px solid var(--ink);
+  transition: opacity 0.3s, width 0.25s, height 0.25s, margin 0.25s, border-color 0.25s;
+}
+
+/* When the mouse is over a button or link, the ring grows and turns red. */
+.cursor-ring.is-hovering {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--xpulse-red);
+}
+
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+  .cursor-dot.is-visible,
+  .cursor-ring.is-visible {
+    opacity: 1;
+  }
+}
+
+/* ---------- 1. Entrance screen ---------- */
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: rgba(244, 242, 238, 0.7);
+  backdrop-filter: blur(2px);
+  text-align: center;
+}
+
+.entrance-label,
+.entrance-hint {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.entrance-name {
+  font-size: clamp(56px, 13vw, 210px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.name-line {
+  display: block;
+  overflow: hidden;
+}
+
+/* Each letter is wrapped in its own span by main.js, so it can animate on its own. */
+.name-line .letter {
+  display: inline-block;
+}
+
+.name-line:last-child {
+  color: var(--xpulse-red);
+}
+
+.enter-button {
+  position: relative;
+  padding: 18px 54px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.enter-button:hover {
+  background: var(--xpulse-red);
+  border-color: var(--xpulse-red);
+  color: #fff;
+}
+
+/* A soft red ring that keeps pulsing out of the Enter button. */
+.enter-pulse {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  border: 1.5px solid var(--xpulse-red);
+  animation: pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.45, 1.8);
+    opacity: 0;
+  }
+}
+
+.enter-quiet {
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.enter-quiet:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---------- 2. Top bar ---------- */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--page-padding);
+  opacity: 0; /* main.js fades it in after the entrance */
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.logo-dot {
+  color: var(--xpulse-red);
+}
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 4px 0;
+}
+
+/* A red underline that grows from the left when you hover a link. */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--xpulse-red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.sound-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Four little bars that bounce like an equaliser while sound is on. */
+.sound-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.sound-bars i {
+  width: 2px;
+  height: 3px;
+  background: var(--ink);
+  transition: height 0.3s;
+}
+
+.sound-toggle.is-on .sound-bars i {
+  background: var(--xpulse-red);
+  animation: equaliser 0.9s ease-in-out infinite alternate;
+}
+
+.sound-toggle.is-on .sound-bars i:nth-child(2) { animation-delay: -0.3s; }
+.sound-toggle.is-on .sound-bars i:nth-child(3) { animation-delay: -0.6s; }
+.sound-toggle.is-on .sound-bars i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes equaliser {
+  from { height: 3px; }
+  to { height: 14px; }
+}
+
+/* ---------- 3. Hero ---------- */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 var(--page-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* The text sits in the top half of the screen, the wafer dots own the bottom half. */
+.hero-text {
+  padding-top: clamp(110px, 18vh, 190px);
+  max-width: 1100px;
+}
+
+.hero-role {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 26px;
+}
+
+.hero-headline {
+  font-size: clamp(44px, 7.4vw, 124px);
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.hero-headline em {
+  font-style: normal;
+  color: var(--xpulse-red);
+}
+
+/* Each headline line hides its text below a "mask", then slides it up into view. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.reveal-line > span {
+  display: inline-block;
+  transform: translateY(110%);
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.hero-sub {
+  margin-top: 30px;
+  max-width: 560px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 42px;
+  flex-wrap: wrap;
+}
+
+.resume-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.resume-button:hover {
+  background: var(--xpulse-red);
+  transform: translateY(-2px);
+}
+
+.resume-arrow {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.resume-button:hover .resume-arrow {
+  transform: translateY(3px);
+}
+
+.hero-location {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.hero-location::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #23a55a; /* small green "available" light */
+  box-shadow: 0 0 0 4px rgba(35, 165, 90, 0.15);
+}
+
+.scroll-hint {
+  position: absolute;
+  left: var(--page-padding);
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.scroll-line {
+  position: relative;
+  width: 70px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--xpulse-red);
+  animation: scroll-line 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.next-steps {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 760px) {
+  .nav-links {
+    display: none; /* a phone menu comes in a later step */
+  }
+  .sound-label {
+    display: none;
+  }
+  .hero-text {
+    padding-top: 120px;
+  }
+}
+
+/* People who turn off animations in their system settings get a calm page. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
