@@ -100,9 +100,9 @@ const SITE_CONTENT = {
       },
       {
         type: "story",
-        title: "385 documents, migrated in minutes",
+        title: "1,800+ policies, migrated",
         text:
-          "Scripted a PDF-to-DOCX conversion for every policy file of a client, updated the MongoDB references, and verified it with before and after counts.",
+          "Two clients kept their policies in messy local folders. With one other engineer I owned the move into our module: cleaned and mapped the files, wrote the step-by-step Python and JavaScript scripts, and led a 4–5 person team checking every run.",
       },
     ],
   },
